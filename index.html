@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -7,9 +6,7 @@
   <title>용장 접대</title>
   <style>
     :root {
-      --bg-dark: #1d1610;
       --bg-paper: #e8dac1;
-      --bg-paper-deep: #d6c29f;
       --bg-card: #f3e9d6;
       --ink: #2b2016;
       --ink-soft: #5c4936;
@@ -38,7 +35,7 @@
       height: 100dvh;
       margin: 0 auto;
       display: grid;
-      grid-template-rows: auto minmax(112px, 1fr) minmax(136px, 1.05fr) minmax(118px, 1fr);
+      grid-template-rows: auto minmax(0, 0.95fr) minmax(0, 1.15fr) minmax(0, 0.95fr);
       gap: 6px;
       padding: 6px 10px 8px;
       background:
@@ -49,7 +46,7 @@
       box-shadow: 0 0 40px rgba(0,0,0,0.7);
     }
 
-    /* 1. 상단 헤더 */
+    /* 상단 헤더 */
     .top-bar {
       display: flex;
       align-items: center;
@@ -60,7 +57,7 @@
       color: #f3e6cf;
       border: 1px solid #8a7254;
       border-radius: 8px;
-      min-height: 38px;
+      min-height: 36px;
     }
     .header-left, .header-right {
       display: flex;
@@ -128,7 +125,7 @@
       border-color: #f8dfa4;
     }
 
-    /* 패널 공통 */
+    /* 보스 / 플레이어 패널 */
     .panel {
       position: relative;
       background: rgba(243, 233, 214, 0.8);
@@ -139,7 +136,7 @@
       flex-direction: column;
       justify-content: space-between;
       min-height: 0;
-      overflow: visible;
+      overflow: hidden;
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 2px 5px rgba(32,20,10,0.15);
     }
     .panel.boss {
@@ -151,7 +148,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      min-height: 24px;
+      flex-shrink: 0;
     }
     .unit-info {
       display: flex;
@@ -160,7 +157,7 @@
       flex-wrap: wrap;
     }
     .unit-name {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: bold;
       letter-spacing: 0.04em;
     }
@@ -171,8 +168,8 @@
       gap: 6px;
     }
     .hp-bar {
-      width: 150px;
-      height: 11px;
+      width: 140px;
+      height: 10px;
       background: #3b2d21;
       border: 1px solid #6b543c;
       border-radius: 999px;
@@ -189,12 +186,12 @@
     .hp-text {
       font-size: 11px;
       font-weight: bold;
-      min-width: 68px;
+      min-width: 64px;
     }
     .status-chip {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: bold;
-      padding: 1px 7px;
+      padding: 1px 6px;
       border-radius: 999px;
       border: 1px solid;
       white-space: nowrap;
@@ -210,7 +207,7 @@
       border-color: #b84239;
     }
 
-    /* 주사위 트레이 */
+    /* 주사위 행 */
     .dice-row {
       display: flex;
       align-items: center;
@@ -218,16 +215,14 @@
       gap: 8px;
       flex: 1;
       min-height: 0;
-      padding: 4px 2px 2px;
-      flex-wrap: nowrap;
-      overflow-x: auto;
+      padding: 4px 2px 1px;
     }
     .die-card {
       position: relative;
-      flex: 0 1 112px;
-      min-width: 84px;
+      flex: 0 1 114px;
+      min-width: 78px;
       height: 100%;
-      max-height: 76px;
+      max-height: 74px;
       padding: 4px 6px;
       border-radius: 9px;
       background: var(--bg-card);
@@ -239,18 +234,21 @@
       justify-content: center;
       gap: 1px;
       cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+      touch-action: none;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.1s ease;
     }
+    .player .die-card { cursor: grab; }
+    .player .die-card:active { cursor: grabbing; }
     .die-card:hover { transform: translateY(-2px); }
     .die-card.selected {
       border-color: var(--gold-bright);
-      box-shadow: 0 0 0 3px rgba(197, 150, 56, 0.45), 0 4px 10px rgba(0,0,0,0.22);
+      box-shadow: 0 0 0 3px rgba(197, 150, 56, 0.48), 0 4px 10px rgba(0,0,0,0.22);
       transform: translateY(-2px);
     }
     .die-card.drop-target {
       border-color: var(--crimson-bright);
-      box-shadow: 0 0 0 3px rgba(184, 50, 42, 0.42);
-      transform: scale(1.03);
+      box-shadow: 0 0 0 3px rgba(184, 50, 42, 0.48);
+      transform: scale(1.04);
     }
     .die-card.paired {
       background: #fff4dd;
@@ -308,8 +306,8 @@
     }
     .clash-badge {
       position: absolute;
-      top: -7px;
-      right: -4px;
+      top: -6px;
+      right: -3px;
       background: var(--crimson);
       color: #fff6ed;
       font-size: 10px;
@@ -324,7 +322,7 @@
     .arena {
       position: relative;
       display: grid;
-      grid-template-columns: 1fr 270px;
+      grid-template-columns: 1fr 265px;
       gap: 8px;
       min-height: 0;
     }
@@ -360,7 +358,7 @@
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      min-width: 100px;
+      min-width: 96px;
     }
     .duel-label {
       font-size: 11px;
@@ -368,16 +366,16 @@
       white-space: nowrap;
     }
     .cube-scene {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       perspective: 240px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .cube {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 10px;
       display: flex;
       align-items: center;
@@ -473,13 +471,17 @@
       gap: 6px;
     }
 
+    /* 합 지정 단계에서만 표시되는 연결선/화살표 */
     #link-svg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 4;
+      z-index: 6;
+    }
+    #link-svg.combat-hidden {
+      display: none;
     }
 
     /* 모달 */
@@ -524,15 +526,21 @@
     }
 
     @media (max-width: 760px) {
-      .arena { grid-template-columns: 1fr 200px; }
-      .hp-bar { width: 105px; }
+      .arena { grid-template-columns: 1fr 190px; }
+      .hp-bar { width: 95px; }
       .hint-badge { display: none; }
     }
   </style>
 </head>
 <body>
   <div class="game-shell" id="game-shell">
-    <svg id="link-svg"></svg>
+    <svg id="link-svg">
+      <defs>
+        <marker id="clash-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#9a7428" />
+        </marker>
+      </defs>
+    </svg>
 
     <header class="top-bar">
       <div class="header-left">
@@ -722,7 +730,7 @@
         bossDice: [],
         links: {},
         selectedPlayerId: null,
-        draggingPlayerId: null,
+        dragState: null, // { pid, startX, startY, x, y, hoverBossId, moved }
         resolving: false,
         ended: false,
         speed: 'normal',
@@ -803,8 +811,9 @@
         state.manualWait = false;
         state.links = {};
         state.selectedPlayerId = null;
-        state.draggingPlayerId = null;
+        state.dragState = null;
         el.manualNextBtn.classList.remove('show');
+        el.linkSvg.classList.remove('combat-hidden');
 
         const pCount = rollPlayerCount();
         state.playerDice = Array.from({ length: pCount }, (_, i) => ({
@@ -861,6 +870,7 @@
 
         el.clearBtn.disabled = state.resolving || state.ended;
         el.startBtn.disabled = state.resolving || state.ended;
+        el.linkSvg.classList.toggle('combat-hidden', state.resolving);
 
         const pairOrder = {};
         let idx = 1;
@@ -877,14 +887,15 @@
         state.bossDice.forEach(bd => {
           const card = document.createElement('div');
           card.className = `die-card type-${bd.type}`;
-          if (bossToPair[bd.id]) card.classList.add('paired');
+          if (!state.resolving && bossToPair[bd.id]) card.classList.add('paired');
+          if (!state.resolving && state.dragState && state.dragState.hoverBossId === bd.id) card.classList.add('drop-target');
           if (bd.used) card.classList.add('used');
           card.dataset.bossId = bd.id;
 
           const minV = bd.min + bonus;
           const maxV = bd.max + bonus;
           card.innerHTML = `
-            ${bossToPair[bd.id] ? `<span class="clash-badge">합 ${bossToPair[bd.id]}</span>` : ''}
+            ${(!state.resolving && bossToPair[bd.id]) ? `<span class="clash-badge">합 ${bossToPair[bd.id]}</span>` : ''}
             <span class="die-type">${bd.label}</span>
             <span class="die-range">${minV}~${maxV}</span>
             ${bd.burn > 0 ? `<span class="die-tag">🔥 +${bd.burn}</span>` : ''}
@@ -898,22 +909,6 @@
               render();
             }
           });
-          card.addEventListener('dragover', e => {
-            if (state.resolving || state.ended || bd.used) return;
-            e.preventDefault();
-            card.classList.add('drop-target');
-          });
-          card.addEventListener('dragleave', () => card.classList.remove('drop-target'));
-          card.addEventListener('drop', e => {
-            e.preventDefault();
-            card.classList.remove('drop-target');
-            if (state.resolving || state.ended || bd.used) return;
-            const pid = e.dataTransfer.getData('text/plain') || state.draggingPlayerId;
-            if (pid) linkDice(pid, bd.id);
-            state.draggingPlayerId = null;
-            state.selectedPlayerId = null;
-            render();
-          });
 
           el.bossDiceRow.appendChild(card);
         });
@@ -922,35 +917,35 @@
         state.playerDice.forEach(pd => {
           const card = document.createElement('div');
           card.className = `die-card type-${pd.type}`;
-          if (state.links[pd.id]) card.classList.add('paired');
-          if (state.selectedPlayerId === pd.id) card.classList.add('selected');
+          if (!state.resolving && state.links[pd.id]) card.classList.add('paired');
+          if (!state.resolving && state.selectedPlayerId === pd.id) card.classList.add('selected');
           if (pd.used) card.classList.add('used');
           card.dataset.playerId = pd.id;
-          card.draggable = !state.resolving && !state.ended && !pd.used;
 
           let tag = '';
           if (pd.type === 'evade') tag = '<span class="die-tag" style="color:#1f4159;background:rgba(47,91,120,0.14);">승리 +3</span>';
           if (pd.type === 'heal') tag = '<span class="die-tag" style="color:#1d4d31;background:rgba(47,110,73,0.14);">회복</span>';
 
           card.innerHTML = `
-            ${pairOrder[pd.id] ? `<span class="clash-badge">합 ${pairOrder[pd.id]}</span>` : ''}
+            ${(!state.resolving && pairOrder[pd.id]) ? `<span class="clash-badge">합 ${pairOrder[pd.id]}</span>` : ''}
             <span class="die-type">${pd.label}</span>
             <span class="die-range">${pd.min}~${pd.max}</span>
             ${tag}
           `;
 
-          card.addEventListener('click', () => {
-            if (state.resolving || state.ended || pd.used) return;
-            state.selectedPlayerId = state.selectedPlayerId === pd.id ? null : pd.id;
-            render();
-          });
-          card.addEventListener('dragstart', e => {
-            if (state.resolving || state.ended || pd.used) return;
-            state.draggingPlayerId = pd.id;
-            e.dataTransfer.setData('text/plain', pd.id);
-          });
-          card.addEventListener('dragend', () => {
-            state.draggingPlayerId = null;
+          card.addEventListener('pointerdown', e => {
+            if (state.resolving || state.ended || pd.used || e.button !== 0) return;
+            e.preventDefault();
+            state.dragState = {
+              pid: pd.id,
+              startX: e.clientX,
+              startY: e.clientY,
+              x: e.clientX,
+              y: e.clientY,
+              hoverBossId: findBossUnderPoint(e.clientX, e.clientY),
+              moved: false
+            };
+            drawLinks();
           });
 
           el.playerDiceRow.appendChild(card);
@@ -958,6 +953,56 @@
 
         requestAnimationFrame(drawLinks);
       }
+
+      function findBossUnderPoint(clientX, clientY) {
+        const cards = el.bossDiceRow.querySelectorAll('[data-boss-id]');
+        for (const c of cards) {
+          if (c.classList.contains('used')) continue;
+          const r = c.getBoundingClientRect();
+          if (clientX >= r.left - 4 && clientX <= r.right + 4 && clientY >= r.top - 4 && clientY <= r.bottom + 4) {
+            return c.dataset.bossId;
+          }
+        }
+        return null;
+      }
+
+      window.addEventListener('pointermove', e => {
+        if (!state.dragState || state.resolving) return;
+        const dx = e.clientX - state.dragState.startX;
+        const dy = e.clientY - state.dragState.startY;
+        if (Math.hypot(dx, dy) > 6) state.dragState.moved = true;
+        state.dragState.x = e.clientX;
+        state.dragState.y = e.clientY;
+        const nextHover = findBossUnderPoint(e.clientX, e.clientY);
+        if (nextHover !== state.dragState.hoverBossId) {
+          state.dragState.hoverBossId = nextHover;
+          el.bossDiceRow.querySelectorAll('[data-boss-id]').forEach(c => {
+            c.classList.toggle('drop-target', c.dataset.bossId === nextHover);
+          });
+        }
+        drawLinks();
+      });
+
+      window.addEventListener('pointerup', e => {
+        if (!state.dragState) return;
+        const ds = state.dragState;
+        state.dragState = null;
+        if (state.resolving || state.ended) {
+          drawLinks();
+          return;
+        }
+        const targetBossId = findBossUnderPoint(e.clientX, e.clientY);
+        if (ds.moved && targetBossId) {
+          linkDice(ds.pid, targetBossId);
+          state.selectedPlayerId = null;
+          render();
+        } else if (!ds.moved) {
+          state.selectedPlayerId = state.selectedPlayerId === ds.pid ? null : ds.pid;
+          render();
+        } else {
+          drawLinks();
+        }
+      });
 
       function linkDice(pid, bid) {
         Object.keys(state.links).forEach(k => {
@@ -967,8 +1012,11 @@
       }
 
       function drawLinks() {
+        el.linkSvg.querySelectorAll('.clash-line').forEach(n => n.remove());
+        if (state.resolving) return;
+
         const shellRect = el.shell.getBoundingClientRect();
-        el.linkSvg.innerHTML = '';
+
         Object.entries(state.links).forEach(([pid, bid]) => {
           const pEl = el.playerDiceRow.querySelector(`[data-player-id="${pid}"]`);
           const bEl = el.bossDiceRow.querySelector(`[data-boss-id="${bid}"]`);
@@ -981,16 +1029,39 @@
           const y2 = br.bottom - shellRect.top;
 
           const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('class', 'clash-line');
           line.setAttribute('x1', x1);
           line.setAttribute('y1', y1);
           line.setAttribute('x2', x2);
           line.setAttribute('y2', y2);
           line.setAttribute('stroke', '#9a7428');
           line.setAttribute('stroke-width', '2.5');
-          line.setAttribute('stroke-dasharray', '6 5');
-          line.setAttribute('opacity', '0.78');
+          line.setAttribute('stroke-dasharray', '6 4');
+          line.setAttribute('marker-end', 'url(#clash-arrow)');
           el.linkSvg.appendChild(line);
         });
+
+        if (state.dragState && state.dragState.moved) {
+          const pEl = el.playerDiceRow.querySelector(`[data-player-id="${state.dragState.pid}"]`);
+          if (pEl) {
+            const pr = pEl.getBoundingClientRect();
+            const x1 = pr.left + pr.width / 2 - shellRect.left;
+            const y1 = pr.top - shellRect.top;
+            const x2 = state.dragState.x - shellRect.left;
+            const y2 = state.dragState.y - shellRect.top;
+
+            const dragLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            dragLine.setAttribute('class', 'clash-line');
+            dragLine.setAttribute('x1', x1);
+            dragLine.setAttribute('y1', y1);
+            dragLine.setAttribute('x2', x2);
+            dragLine.setAttribute('y2', y2);
+            dragLine.setAttribute('stroke', '#b8322a');
+            dragLine.setAttribute('stroke-width', '2.5');
+            dragLine.setAttribute('marker-end', 'url(#clash-arrow)');
+            el.linkSvg.appendChild(dragLine);
+          }
+        }
       }
 
       function animateCube(cubeEl, val) {
@@ -1202,6 +1273,8 @@
         getAudioCtx();
         state.resolving = true;
         state.selectedPlayerId = null;
+        state.dragState = null;
+        el.linkSvg.classList.add('combat-hidden');
         state.queue = buildQueue();
         render();
         nextStep();
