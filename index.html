@@ -6,486 +6,449 @@
   <title>용장 접대</title>
   <style>
     :root {
-      --bg-paper: #e8dac1;
-      --bg-card: #f3e9d6;
-      --ink: #2b2016;
-      --ink-soft: #5c4936;
-      --crimson: #8f231e;
-      --crimson-bright: #b8322a;
-      --gold: #9a7428;
-      --gold-bright: #c59638;
-      --border: #8a7254;
+      --outer-bg: #231912;
+      --frame-bg: #2c1f16;
+      --card-bg: #e7d7bc;
+      --card-inner: #f1e5cf;
+      --slot-bg: #cfc0a3;
+      --ink: #241911;
+      --ink-muted: #685440;
+      --crimson: #8f241d;
+      --crimson-bright: #b53228;
+      --gold: #a47b2c;
+      --gold-light: #e5c37b;
+      --border: #7a6144;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     html, body {
       width: 100%;
       height: 100dvh;
       overflow: hidden;
-      font-family: 'Georgia', 'Nanum Myeongjo', 'Batang', serif;
-      background: radial-gradient(circle at center, #33271d 0%, #17110c 100%);
+      background: radial-gradient(circle at top, #3b2b1e 0%, #160f0a 100%);
       color: var(--ink);
+      font-family: 'Nanum Myeongjo', 'Batang', 'Georgia', serif;
       user-select: none;
     }
 
-    .game-shell {
+    .app {
       position: relative;
       width: 100%;
-      max-width: 1120px;
+      max-width: 640px;
       height: 100dvh;
       margin: 0 auto;
+      padding: 6px 8px;
+      background: var(--frame-bg);
+      border-left: 1.5px solid #59432d;
+      border-right: 1.5px solid #59432d;
       display: grid;
-      grid-template-rows: auto minmax(0, 0.95fr) minmax(0, 1.15fr) minmax(0, 0.95fr);
-      gap: 6px;
-      padding: 6px 10px 8px;
-      background:
-        radial-gradient(circle at 20% 10%, rgba(255,244,218,0.16), transparent 55%),
-        linear-gradient(180deg, #dfd0b4 0%, #d4be98 52%, #cbb187 100%);
-      border-left: 2px solid #594531;
-      border-right: 2px solid #594531;
-      box-shadow: 0 0 40px rgba(0,0,0,0.7);
-    }
-
-    /* 상단 헤더 */
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 5px 10px;
-      background: rgba(43, 32, 22, 0.92);
-      color: #f3e6cf;
-      border: 1px solid #8a7254;
-      border-radius: 8px;
-      min-height: 36px;
-    }
-    .header-left, .header-right {
-      display: flex;
-      align-items: center;
+      grid-template-rows: auto auto auto minmax(110px, 1.05fr) minmax(64px, 0.68fr) auto;
       gap: 5px;
-      flex-wrap: wrap;
-    }
-    .title {
-      font-size: 15px;
-      font-weight: bold;
-      letter-spacing: 0.08em;
-      color: #f0cf88;
-      margin-right: 2px;
-    }
-    .badge {
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(240,207,136,0.4);
-      white-space: nowrap;
-    }
-    .badge.phase2 {
-      background: rgba(184, 50, 42, 0.35);
-      border-color: #f07b72;
-      color: #ffd5d1;
-    }
-    .btn {
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: #efe3cb;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: bold;
-      padding: 3px 8px;
-      border-radius: 6px;
-      transition: transform 0.08s ease, background 0.15s ease;
-      white-space: nowrap;
-    }
-    .btn:hover:not(:disabled) { background: #fff4df; }
-    .btn:active:not(:disabled) { transform: scale(0.96); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn.primary {
-      background: var(--crimson);
-      color: #fff2e8;
-      border-color: #c85c52;
-    }
-    .btn.primary:hover:not(:disabled) { background: var(--crimson-bright); }
-    .speed-group {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-    }
-    .speed-btn {
-      font-size: 11px;
-      padding: 2px 6px;
-      background: rgba(255,255,255,0.12);
-      color: #f3e6cf;
-      border: 1px solid rgba(240,207,136,0.35);
-    }
-    .speed-btn.active {
-      background: #d9a74a;
-      color: #1e140b;
-      border-color: #f8dfa4;
     }
 
-    /* 보스 / 플레이어 패널 */
-    .panel {
-      position: relative;
-      background: rgba(243, 233, 214, 0.8);
+    .box {
+      background: var(--card-bg);
       border: 1.5px solid var(--border);
       border-radius: 9px;
-      padding: 6px 10px;
+      box-shadow: inset 0 1px 0 rgba(255,250,238,0.6), 0 2px 5px rgba(0,0,0,0.35);
+    }
+
+    /* 1. 상단 컨트롤 박스 */
+    .top-box {
+      padding: 6px 8px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      min-height: 0;
-      overflow: hidden;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 2px 5px rgba(32,20,10,0.15);
+      gap: 5px;
     }
-    .panel.boss {
-      background: linear-gradient(180deg, rgba(132, 37, 30, 0.13), rgba(243, 233, 214, 0.82));
-      border-color: #7d362f;
-    }
-    .panel-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    .unit-info {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .unit-name {
-      font-size: 14px;
-      font-weight: bold;
-      letter-spacing: 0.04em;
-    }
-    .boss .unit-name { color: var(--crimson); }
-    .hp-wrap {
+    .top-row-1 {
       display: flex;
       align-items: center;
       gap: 6px;
     }
-    .hp-bar {
-      width: 140px;
-      height: 10px;
-      background: #3b2d21;
-      border: 1px solid #6b543c;
-      border-radius: 999px;
-      overflow: hidden;
+    .game-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
     }
-    .hp-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #a82d24, #d64e41);
-      transition: width 0.3s ease;
-    }
-    .player .hp-fill {
-      background: linear-gradient(90deg, #3c7a52, #5ca372);
-    }
-    .hp-text {
+    .pill {
       font-size: 11px;
-      font-weight: bold;
-      min-width: 64px;
-    }
-    .status-chip {
-      font-size: 10px;
-      font-weight: bold;
-      padding: 1px 6px;
+      font-weight: 700;
+      padding: 1px 7px;
       border-radius: 999px;
-      border: 1px solid;
-      white-space: nowrap;
+      background: #d7c3a2;
+      border: 1px solid #967954;
+      color: var(--ink);
     }
-    .status-burn {
-      background: #fbe3d7;
-      color: #a62b17;
-      border-color: #d66845;
-    }
-    .status-phase {
-      background: #f5d6d4;
-      color: #8a1d17;
-      border-color: #b84239;
-    }
-
-    /* 주사위 행 */
-    .dice-row {
+    .top-row-2 {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex: 1;
-      min-height: 0;
-      padding: 4px 2px 1px;
+      justify-content: space-between;
+      gap: 4px;
+      flex-wrap: wrap;
     }
-    .die-card {
-      position: relative;
-      flex: 0 1 114px;
-      min-width: 78px;
+    .speed-wrap {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .btn {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #e2d1b3;
+      border: 1px solid #7d6346;
+      border-radius: 6px;
+      padding: 3px 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .btn:hover:not(:disabled) { background: #efe2ca; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn.active {
+      background: #352519;
+      color: #f6e7c8;
+      border-color: #241911;
+    }
+    .btn.danger {
+      background: var(--crimson);
+      color: #fff3ea;
+      border-color: #611510;
+    }
+    .btn.danger:hover:not(:disabled) { background: var(--crimson-bright); }
+    .icon-btn {
+      padding: 3px 6px;
+      font-size: 11px;
+    }
+
+    /* 2. 보스 박스 */
+    .boss-box {
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .unit-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .unit-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+    .hp-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #c7b494;
+      border: 1px solid #8c704e;
+      overflow: hidden;
+    }
+    .hp-fill.boss {
       height: 100%;
-      max-height: 74px;
-      padding: 4px 6px;
-      border-radius: 9px;
-      background: var(--bg-card);
-      border: 2px solid var(--border);
-      box-shadow: 0 2px 0 #6e5940, 0 4px 8px rgba(0,0,0,0.16);
+      background: linear-gradient(90deg, #8b2019, #c4372d);
+      transition: width 0.25s ease;
+    }
+    .hp-fill.player {
+      height: 100%;
+      background: linear-gradient(90deg, #2d6a45, #4d9669);
+      transition: width 0.25s ease;
+    }
+    .boss-quote {
+      font-size: 11px;
+      font-style: italic;
+      color: #4f3d2b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dice-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .die {
+      position: relative;
+      background: var(--card-inner);
+      border: 1.5px solid #8c7050;
+      border-radius: 7px;
+      padding: 4px 3px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 1px;
+      justify-content: space-between;
+      min-height: 62px;
       cursor: pointer;
       touch-action: none;
-      transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.1s ease;
+      box-shadow: 0 2px 0 #8d7354;
     }
-    .player .die-card { cursor: grab; }
-    .player .die-card:active { cursor: grabbing; }
-    .die-card:hover { transform: translateY(-2px); }
-    .die-card.selected {
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 0 3px rgba(197, 150, 56, 0.48), 0 4px 10px rgba(0,0,0,0.22);
-      transform: translateY(-2px);
+    .player-die { cursor: grab; }
+    .player-die:active { cursor: grabbing; }
+    .die.selected {
+      border-color: var(--crimson);
+      box-shadow: 0 0 0 2px rgba(143, 36, 29, 0.45), 0 2px 0 #8d7354;
     }
-    .die-card.drop-target {
+    .die.drop-hover {
       border-color: var(--crimson-bright);
-      box-shadow: 0 0 0 3px rgba(184, 50, 42, 0.48);
-      transform: scale(1.04);
+      background: #fff6e5;
+      transform: scale(1.03);
     }
-    .die-card.paired {
-      background: #fff4dd;
-      border-color: #b0802e;
+    .die.paired {
+      background: #f9ebc9;
+      border-color: #9e7222;
     }
-    .die-card.used {
+    .die.used {
       opacity: 0.35;
       filter: grayscale(0.6);
       pointer-events: none;
     }
-    .die-card.type-ult {
-      background: linear-gradient(180deg, #5d1814, #3a0d0b);
-      color: #ffe3d6;
-      border-color: #e87a4e;
-      box-shadow: 0 2px 0 #2b0908, 0 0 10px rgba(232,122,78,0.4);
-    }
-    .die-card.type-heal {
-      background: #e3f2e8;
-      border-color: #3f845a;
-      color: #1d4d31;
-    }
-    .die-card.type-evade {
-      background: #e2edf4;
-      border-color: #3b6d8f;
-      color: #1f4159;
-    }
-    .die-card.type-guard {
-      background: #eee7d8;
-      border-color: #6b5b3e;
-    }
-    .die-type {
-      font-size: 12px;
-      font-weight: bold;
-      white-space: nowrap;
-    }
-    .die-range {
-      font-size: 11px;
-      font-weight: bold;
-      color: var(--ink-soft);
-      white-space: nowrap;
-    }
-    .die-card.type-ult .die-range { color: #ffc3a8; }
-    .die-tag {
+    .die-top {
       font-size: 10px;
-      font-weight: bold;
-      padding: 0 4px;
-      border-radius: 4px;
-      background: rgba(143,35,30,0.12);
-      color: var(--crimson);
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .die-val {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .die-sub {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
       white-space: nowrap;
     }
-    .die-card.type-ult .die-tag {
-      background: rgba(255,140,80,0.25);
-      color: #ffd0b8;
-    }
-    .clash-badge {
+    .die-sub .burn-txt { color: #b6341c; }
+    .pair-tag {
       position: absolute;
       top: -6px;
-      right: -3px;
+      right: 2px;
+      font-size: 9px;
+      font-weight: 800;
       background: var(--crimson);
-      color: #fff6ed;
-      font-size: 10px;
-      font-weight: bold;
-      padding: 1px 5px;
+      color: #fff;
+      padding: 0 4px;
       border-radius: 999px;
-      border: 1px solid #f6d5a2;
-      z-index: 2;
     }
 
-    /* 중앙 아레나 */
-    .arena {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr 265px;
-      gap: 8px;
-      min-height: 0;
+    /* 3. 합 지정 대기 바 */
+    .prep-bar {
+      padding: 4px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
     }
-    .stage {
-      background: rgba(43, 32, 22, 0.9);
-      color: #f3e6cf;
-      border: 1.5px solid #7d6446;
-      border-radius: 9px;
-      padding: 6px 12px;
+    .prep-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .prep-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #d5c19f;
+      border: 1px solid #8f7452;
+      white-space: nowrap;
+    }
+    .prep-text {
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 4. 중앙 VS 대결 무대 */
+    .stage-box {
+      padding: 6px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 4px;
       min-height: 0;
-      overflow: hidden;
     }
-    .stage-title {
-      font-size: 12px;
-      color: #e6c684;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-    }
-    .dice-arena {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 24px;
+    .stage-row {
       width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
     }
-    .duel-side {
+    .side-col {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
-      min-width: 96px;
+      gap: 3px;
     }
-    .duel-label {
+    .side-title {
       font-size: 11px;
-      color: #dfd0b4;
-      white-space: nowrap;
+      font-weight: 800;
+      color: var(--ink);
     }
-    .cube-scene {
-      width: 52px;
-      height: 52px;
-      perspective: 240px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .cube {
-      width: 46px;
-      height: 46px;
+    .cube-slot {
+      width: 68px;
+      height: 68px;
       border-radius: 10px;
+      background: var(--slot-bg);
+      border: 1.5px solid #9d8260;
+      box-shadow: inset 0 2px 5px rgba(45, 30, 15, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      perspective: 240px;
+    }
+    .cube-face {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      background: #f6ecda;
+      border: 1px solid #8c7050;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
-      font-weight: bold;
-      background: linear-gradient(145deg, #fbf3e2, #d4bc94);
-      color: #241910;
-      border: 2px solid #9c7c48;
-      box-shadow: 0 4px 0 #6e5636, 0 6px 12px rgba(0,0,0,0.45);
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--ink);
       transform-style: preserve-3d;
     }
-    .cube.boss-cube {
-      background: linear-gradient(145deg, #9c2b24, #5d1712);
-      color: #ffefe2;
-      border-color: #d9805b;
-      box-shadow: 0 4px 0 #380d0a, 0 6px 12px rgba(0,0,0,0.5);
+    .cube-face.rolling {
+      animation: cubeSpin 0.45s ease-out;
     }
-    .cube.rolling {
-      animation: tumble 0.48s cubic-bezier(0.25, 0.7, 0.35, 1) forwards;
+    @keyframes cubeSpin {
+      0% { transform: rotateX(0) rotateY(0) scale(0.85); }
+      50% { transform: rotateX(200deg) rotateY(180deg) scale(1.12); }
+      100% { transform: rotateX(360deg) rotateY(360deg) scale(1); }
     }
-    @keyframes tumble {
-      0% { transform: rotateX(0deg) rotateY(0deg) scale(0.9); }
-      35% { transform: rotateX(220deg) rotateY(160deg) scale(1.1); }
-      70% { transform: rotateX(480deg) rotateY(320deg) scale(1.03); }
-      100% { transform: rotateX(720deg) rotateY(360deg) scale(1); }
+    .cube-sub {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
     }
-    .duel-vs {
-      font-size: 15px;
-      font-weight: bold;
-      color: #e6c684;
+    .vs-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
     }
-    .result-banner {
-      min-height: 18px;
-      font-size: 12px;
-      font-weight: bold;
-      color: #ffe2a8;
+    .vs-txt {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--crimson);
+    }
+    .ready-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #d7c3a2;
+      border: 1px solid #8d714f;
+      color: var(--ink);
+    }
+    .stage-msg {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--crimson);
+      min-height: 15px;
       text-align: center;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       max-width: 100%;
     }
-    .manual-next {
-      display: none;
-      padding: 2px 8px;
-      font-size: 11px;
-    }
-    .manual-next.show { display: inline-block; }
+    .next-btn { display: none; padding: 2px 8px; font-size: 10px; }
+    .next-btn.show { display: inline-block; }
 
-    /* 전투 로그 */
+    /* 5. 전투 기록 박스 */
     .log-box {
-      background: rgba(243, 233, 214, 0.86);
-      border: 1.5px solid var(--border);
-      border-radius: 9px;
-      padding: 6px 8px;
+      padding: 5px 8px;
       display: flex;
       flex-direction: column;
       min-height: 0;
       overflow: hidden;
     }
-    .log-title {
+    .log-hdr {
       font-size: 11px;
-      font-weight: bold;
-      color: var(--ink-soft);
-      border-bottom: 1px solid rgba(138,114,84,0.45);
-      padding-bottom: 3px;
-      margin-bottom: 4px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 3px;
     }
-    .log-list {
+    .log-items {
       flex: 1;
       overflow-y: auto;
-      font-size: 11px;
-      line-height: 1.35;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
+      font-size: 10.5px;
+      line-height: 1.3;
     }
-    .log-entry {
-      padding: 2px 5px;
-      border-radius: 4px;
-      background: rgba(255,255,255,0.45);
-      border-left: 3px solid var(--border);
+    .log-line {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--ink);
     }
-    .log-entry.win { border-left-color: #2f6e49; }
-    .log-entry.lose { border-left-color: #8f231e; }
-    .log-entry.burn { border-left-color: #c95628; color: #7e2510; }
-    .log-entry.phase { border-left-color: #9a7428; background: #f8e4c1; font-weight: bold; }
+    .log-line.win { color: #1f5c37; font-weight: 700; }
+    .log-line.lose { color: #8f241d; font-weight: 700; }
+    .log-line.burn { color: #b53b16; }
 
-    .player-controls {
+    /* 6. 하단 9급 해결사 박스 */
+    .player-box {
+      padding: 6px 8px;
       display: flex;
-      align-items: center;
-      gap: 6px;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .player-meta {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .burn-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #f5d8c8;
+      border: 1px solid #c96444;
+      color: #9e2912;
+      white-space: nowrap;
     }
 
-    /* 합 지정 단계에서만 표시되는 연결선/화살표 */
-    #link-svg {
+    /* 연결선 SVG (합 지정 단계에서만 표시) */
+    #clash-svg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 6;
+      z-index: 15;
     }
-    #link-svg.combat-hidden {
-      display: none;
-    }
+    #clash-svg.hidden { display: none; }
 
     /* 모달 */
-    .modal-backdrop {
+    .modal-bg {
       position: fixed;
       inset: 0;
       background: rgba(15, 10, 6, 0.72);
@@ -495,151 +458,152 @@
       z-index: 50;
       padding: 16px;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
+    .modal-bg.open { display: flex; }
+    .modal-card {
       width: 100%;
-      max-width: 460px;
-      background: var(--bg-paper);
+      max-width: 420px;
+      background: var(--card-bg);
       border: 2px solid var(--gold);
-      border-radius: 12px;
-      padding: 16px 18px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+      border-radius: 10px;
+      padding: 14px 16px;
       color: var(--ink);
     }
-    .modal h2 {
-      font-size: 17px;
+    .modal-card h2 {
+      font-size: 16px;
       color: var(--crimson);
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 5px;
+      margin-bottom: 8px;
     }
-    .modal ol {
+    .modal-card ol {
       padding-left: 18px;
-      font-size: 13px;
+      font-size: 12.5px;
       line-height: 1.55;
-      margin-bottom: 14px;
-    }
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
-    @media (max-width: 760px) {
-      .arena { grid-template-columns: 1fr 190px; }
-      .hp-bar { width: 95px; }
-      .hint-badge { display: none; }
+      margin-bottom: 12px;
     }
   </style>
 </head>
 <body>
-  <div class="game-shell" id="game-shell">
-    <svg id="link-svg">
+  <div class="app" id="app">
+    <svg id="clash-svg">
       <defs>
-        <marker id="clash-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#9a7428" />
+        <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#8f241d" />
         </marker>
       </defs>
     </svg>
 
-    <header class="top-bar">
-      <div class="header-left">
-        <span class="title">용장 접대</span>
-        <span class="badge" id="turn-badge">1턴</span>
-        <span class="badge" id="phase-badge">1페이즈</span>
+    <!-- 상단 컨트롤 -->
+    <div class="box top-box">
+      <div class="top-row-1">
+        <span class="game-title">용장 접대</span>
+        <span class="pill" id="turn-pill">턴 1</span>
+        <span class="pill" id="phase-pill">1페이즈</span>
       </div>
-      <div class="header-right">
-        <div class="speed-group" aria-label="전투 속도">
+      <div class="top-row-2">
+        <div class="speed-wrap">
           <button class="btn speed-btn" data-speed="slow">느리게</button>
           <button class="btn speed-btn active" data-speed="normal">보통</button>
           <button class="btn speed-btn" data-speed="fast">빠르게</button>
-          <button class="btn speed-btn" data-speed="manual">수동</button>
+          <button class="btn speed-btn" data-speed="manual">수동 넘기기</button>
         </div>
-        <button class="btn" id="sound-btn">🔊 효과음</button>
-        <button class="btn" id="rules-btn">접대 규칙</button>
+        <div style="display:flex;gap:4px;">
+          <button class="btn icon-btn" id="sound-btn" title="효과음">🔊</button>
+          <button class="btn icon-btn" id="rules-btn">규칙</button>
+        </div>
       </div>
-    </header>
+    </div>
 
-    <section class="panel boss" id="boss-panel">
-      <div class="panel-head">
-        <div class="unit-info">
-          <span class="unit-name">진홍의 용장</span>
-          <div class="hp-wrap">
-            <div class="hp-bar"><div class="hp-fill" id="boss-hp-fill"></div></div>
-            <span class="hp-text" id="boss-hp-text">280 / 280</span>
-          </div>
-          <span class="status-chip status-phase" id="boss-phase-chip" style="display:none;">용의 분노 +2</span>
+    <!-- 진홍의 용장 -->
+    <div class="box boss-box">
+      <div class="unit-header">
+        <div class="unit-left">
+          <span>진홍의 용장</span>
+          <div class="hp-bar"><div class="hp-fill boss" id="boss-hp-bar"></div></div>
         </div>
-        <span class="badge hint-badge" style="color:var(--crimson);background:rgba(143,35,30,0.1);border-color:rgba(143,35,30,0.35);">
-          드래그 또는 클릭으로 합 지정
-        </span>
+        <span id="boss-hp-num">280 / 280</span>
       </div>
-      <div class="dice-row" id="boss-dice-row"></div>
-    </section>
+      <div class="boss-quote" id="boss-quote">“검과 불을 가릴 준비가 되었는가. 걸음 멈추지 마라.”</div>
+      <div class="dice-grid" id="boss-dice"></div>
+    </div>
 
-    <section class="arena">
-      <div class="stage">
-        <div class="stage-title" id="stage-title">합을 지정한 뒤 [전투 시작]을 누르세요</div>
-        <div class="dice-arena">
-          <div class="duel-side">
-            <span class="duel-label">9급 해결사</span>
-            <div class="cube-scene"><div class="cube" id="player-cube">?</div></div>
-            <span class="duel-label" id="player-duel-type">-</span>
-          </div>
-          <div class="duel-vs">VS</div>
-          <div class="duel-side">
-            <span class="duel-label">진홍의 용장</span>
-            <div class="cube-scene"><div class="cube boss-cube" id="boss-cube">?</div></div>
-            <span class="duel-label" id="boss-duel-type">-</span>
-          </div>
-        </div>
-        <div class="result-banner" id="result-banner"></div>
-        <button class="btn primary manual-next" id="manual-next-btn">다음 합 진행 ▶</button>
+    <!-- 합 지정 대기 바 -->
+    <div class="box prep-bar">
+      <div class="prep-left">
+        <span class="prep-pill" id="prep-pill">합 지정 대기</span>
+        <span class="prep-text" id="prep-text">9급 해결사 주사위를 진홍의 용장 주사위로 드래그…</span>
       </div>
-      <aside class="log-box">
-        <div class="log-title">전투 기록</div>
-        <div class="log-list" id="log-list"></div>
-      </aside>
-    </section>
+      <button class="btn" id="clear-btn">배치 초기화</button>
+    </div>
 
-    <section class="panel player" id="player-panel">
-      <div class="panel-head">
-        <div class="unit-info">
-          <span class="unit-name">9급 해결사</span>
-          <div class="hp-wrap">
-            <div class="hp-bar"><div class="hp-fill" id="player-hp-fill"></div></div>
-            <span class="hp-text" id="player-hp-text">120 / 120</span>
+    <!-- 중앙 VS 무대 -->
+    <div class="box stage-box">
+      <div class="stage-row">
+        <div class="side-col">
+          <span class="side-title">9급 해결사</span>
+          <div class="cube-slot">
+            <div class="cube-face" id="p-cube">-</div>
+            <span class="cube-sub" id="p-cube-sub">합 지정</span>
           </div>
-          <span class="status-chip status-burn" id="player-burn-chip" style="display:none;">🔥 화상 0</span>
         </div>
-        <div class="player-controls">
-          <button class="btn" id="clear-btn">배치 초기화</button>
-          <button class="btn primary" id="start-btn">전투 시작</button>
+        <div class="vs-center">
+          <span class="vs-txt">VS</span>
+          <span class="ready-pill" id="ready-pill">합 준비</span>
+          <button class="btn danger next-btn" id="next-btn">다음 합 ▶</button>
+        </div>
+        <div class="side-col">
+          <span class="side-title">진홍의 용장</span>
+          <div class="cube-slot">
+            <div class="cube-face" id="b-cube">-</div>
+            <span class="cube-sub" id="b-cube-sub">합 지정</span>
+          </div>
         </div>
       </div>
-      <div class="dice-row" id="player-dice-row"></div>
-    </section>
+      <div class="stage-msg" id="stage-msg"></div>
+    </div>
+
+    <!-- 전투 기록 -->
+    <div class="box log-box">
+      <div class="log-hdr">전투 기록</div>
+      <div class="log-items" id="log-items"></div>
+    </div>
+
+    <!-- 9급 해결사 -->
+    <div class="box player-box">
+      <div class="unit-header">
+        <div class="unit-left">
+          <span>9급 해결사</span>
+          <span class="burn-badge" id="burn-badge">🔥 화상: 0</span>
+          <span class="player-meta" id="meta-txt">주사위 5개 · 합 0개</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span id="player-hp-num">120 / 120</span>
+          <button class="btn danger" id="start-btn">⚔ 합 시작</button>
+        </div>
+      </div>
+      <div class="dice-grid" id="player-dice"></div>
+    </div>
   </div>
 
-  <div class="modal-backdrop" id="rules-modal">
-    <div class="modal">
+  <!-- 규칙 모달 (1, 2번만 유지) -->
+  <div class="modal-bg" id="rules-modal">
+    <div class="modal-card">
       <h2>접대 규칙</h2>
       <ol>
         <li>하단 <strong>9급 해결사</strong>의 주사위를 상단 <strong>진홍의 용장</strong>의 주사위에 드래그(또는 클릭 → 클릭)하여 합을 지정합니다. 지정하지 않은 주사위는 일방적으로 처리됩니다.</li>
         <li><strong>회피</strong>는 합 승리·일방 시 체력을 <strong>+3</strong> 회복하며, 합 패배 시 눈금 차이만큼 피해를 입습니다. <strong>치유</strong>는 낮은 확률(10%)로 등장하며, 합 승리·일방 시 눈금만큼 회복합니다.</li>
       </ol>
-      <div class="modal-actions">
-        <button class="btn primary" id="rules-close-btn">닫기</button>
+      <div style="text-align:right;">
+        <button class="btn danger" id="rules-close">닫기</button>
       </div>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="end-modal">
-    <div class="modal">
+  <!-- 결과 모달 -->
+  <div class="modal-bg" id="end-modal">
+    <div class="modal-card">
       <h2 id="end-title">접대 결과</h2>
-      <p id="end-desc" style="font-size:14px;line-height:1.6;margin-bottom:14px;"></p>
-      <div class="modal-actions">
-        <button class="btn primary" id="retry-btn">다시 도전</button>
+      <p id="end-desc" style="font-size:13px;line-height:1.5;margin-bottom:12px;"></p>
+      <div style="text-align:right;">
+        <button class="btn danger" id="retry-btn">다시 도전</button>
       </div>
     </div>
   </div>
@@ -647,134 +611,84 @@
   <script>
     (() => {
       let audioCtx = null;
-      let soundEnabled = true;
-      function getAudioCtx() {
-        if (!soundEnabled) return null;
+      let soundOn = true;
+      function ensureAudio() {
+        if (!soundOn) return null;
         if (!audioCtx) {
           const AC = window.AudioContext || window.webkitAudioContext;
           if (AC) audioCtx = new AC();
         }
-        if (audioCtx && audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
-        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
         return audioCtx;
       }
-      function playTone(freq, type, duration, gainVal, endFreq = null, delay = 0) {
+      function tone(f, type, dur, vol, endF = null, delay = 0) {
         try {
-          const ctx = getAudioCtx();
+          const ctx = ensureAudio();
           if (!ctx) return;
-          const now = ctx.currentTime + delay;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(freq, now);
-          if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + duration);
-          gain.gain.setValueAtTime(gainVal, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + duration);
+          const t = ctx.currentTime + delay;
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = type;
+          o.frequency.setValueAtTime(f, t);
+          if (endF) o.frequency.exponentialRampToValueAtTime(Math.max(40, endF), t + dur);
+          g.gain.setValueAtTime(vol, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(t); o.stop(t + dur);
         } catch (_) {}
       }
-      function playHitSound() {
-        playTone(220, 'sawtooth', 0.12, 0.18, 85);
-        playTone(540, 'triangle', 0.08, 0.1, 180, 0.01);
-      }
-      function playGuardSound() {
-        playTone(420, 'square', 0.09, 0.11, 290);
-        playTone(680, 'triangle', 0.14, 0.1, 520, 0.02);
-      }
-      function playDamageSound() {
-        playTone(150, 'sawtooth', 0.18, 0.22, 55);
-        playTone(95, 'square', 0.14, 0.14, 48, 0.03);
-      }
-      function playEvadeSound() {
-        playTone(480, 'sine', 0.11, 0.1, 820);
-        playTone(720, 'triangle', 0.12, 0.08, 1020, 0.05);
-      }
-      function playHealSound() {
-        playTone(523.25, 'sine', 0.14, 0.09, null, 0);
-        playTone(659.25, 'sine', 0.14, 0.09, null, 0.06);
-        playTone(783.99, 'sine', 0.2, 0.09, null, 0.12);
-      }
+      const sfxHit = () => { tone(230, 'sawtooth', 0.11, 0.16, 85); tone(520, 'triangle', 0.08, 0.1, 190, 0.01); };
+      const sfxGuard = () => { tone(410, 'square', 0.08, 0.1, 290); tone(660, 'triangle', 0.12, 0.09, 510, 0.02); };
+      const sfxDmg = () => { tone(150, 'sawtooth', 0.16, 0.2, 55); tone(95, 'square', 0.12, 0.12, 45, 0.03); };
+      const sfxEvade = () => { tone(480, 'sine', 0.1, 0.09, 820); tone(720, 'triangle', 0.11, 0.08, 980, 0.04); };
+      const sfxHeal = () => { tone(523, 'sine', 0.12, 0.08); tone(659, 'sine', 0.12, 0.08, null, 0.06); tone(784, 'sine', 0.18, 0.08, null, 0.12); };
 
-      const PLAYER_MAX_HP = 120;
-      const BOSS_MAX_HP = 280;
-      const BOSS_PHASE2_HP = 140;
-      const SPEED_MS = { slow: 1200, normal: 700, fast: 300, manual: null };
+      const P_MAX = 120, B_MAX = 280, P2_HP = 140;
+      const SPEEDS = { slow: 1150, normal: 650, fast: 280, manual: null };
 
-      const PLAYER_POOL = [
-        { type: 'slash', label: '⚔️ 참격', min: 4, max: 9, weight: 20 },
-        { type: 'blunt', label: '🔨 타격', min: 4, max: 10, weight: 20 },
-        { type: 'pierce', label: '🗡️ 관통', min: 3, max: 10, weight: 18 },
-        { type: 'guard', label: '🛡️ 방어', min: 4, max: 9, weight: 16 },
-        { type: 'evade', label: '💨 회피', min: 3, max: 9, weight: 16 },
-        { type: 'heal', label: '💚 치유', min: 3, max: 8, weight: 10 }
+      const P_POOL = [
+        { type: 'slash', label: '⚔ 참격', min: 4, max: 9, w: 20 },
+        { type: 'blunt', label: '🔨 타격', min: 5, max: 10, w: 20 },
+        { type: 'pierce', label: '🗡 관통', min: 5, max: 9, w: 18 },
+        { type: 'guard', label: '🛡 방어', min: 4, max: 9, w: 16 },
+        { type: 'evade', label: '💨 회피', min: 5, max: 10, w: 16 },
+        { type: 'heal', label: '💚 치유', min: 4, max: 8, w: 10 }
       ];
 
-      const BOSS_POOL = [
-        { type: 'slash', label: '⚔️ 참격', min: 5, max: 10, burn: 0 },
-        { type: 'blunt', label: '🔨 화염 타격', min: 6, max: 11, burn: 2 },
-        { type: 'pierce', label: '🗡️ 관통', min: 5, max: 10, burn: 0 },
-        { type: 'guard', label: '🛡️ 용린 방어', min: 5, max: 9, burn: 0 }
+      const B_POOL = [
+        { type: 'slash', label: '⚔ 용아참', min: 5, max: 10, burn: 0 },
+        { type: 'blunt', label: '🔥 홍련격', min: 5, max: 10, burn: 2 },
+        { type: 'guard', label: '🛡 용린방어', min: 5, max: 9, burn: 0 },
+        { type: 'pierce', label: '🗡 열화창', min: 5, max: 10, burn: 1 }
       ];
 
-      const state = {
-        turn: 1,
-        playerHp: PLAYER_MAX_HP,
-        bossHp: BOSS_MAX_HP,
-        playerBurn: 0,
-        bossPhase: 1,
-        playerDice: [],
-        bossDice: [],
-        links: {},
-        selectedPlayerId: null,
-        dragState: null, // { pid, startX, startY, x, y, hoverBossId, moved }
-        resolving: false,
-        ended: false,
-        speed: 'normal',
-        queue: [],
-        manualWait: false,
-        timerId: null
+      const st = {
+        turn: 1, pHp: P_MAX, bHp: B_MAX, burn: 0, phase: 1,
+        pDice: [], bDice: [], links: {}, selP: null, drag: null,
+        fighting: false, ended: false, speed: 'normal',
+        queue: [], waitManual: false, timer: null
       };
 
+      const $ = id => document.getElementById(id);
       const el = {
-        shell: document.getElementById('game-shell'),
-        linkSvg: document.getElementById('link-svg'),
-        turnBadge: document.getElementById('turn-badge'),
-        phaseBadge: document.getElementById('phase-badge'),
-        bossHpFill: document.getElementById('boss-hp-fill'),
-        bossHpText: document.getElementById('boss-hp-text'),
-        bossPhaseChip: document.getElementById('boss-phase-chip'),
-        bossDiceRow: document.getElementById('boss-dice-row'),
-        playerHpFill: document.getElementById('player-hp-fill'),
-        playerHpText: document.getElementById('player-hp-text'),
-        playerBurnChip: document.getElementById('player-burn-chip'),
-        playerDiceRow: document.getElementById('player-dice-row'),
-        stageTitle: document.getElementById('stage-title'),
-        playerCube: document.getElementById('player-cube'),
-        bossCube: document.getElementById('boss-cube'),
-        playerDuelType: document.getElementById('player-duel-type'),
-        bossDuelType: document.getElementById('boss-duel-type'),
-        resultBanner: document.getElementById('result-banner'),
-        manualNextBtn: document.getElementById('manual-next-btn'),
-        logList: document.getElementById('log-list'),
-        clearBtn: document.getElementById('clear-btn'),
-        startBtn: document.getElementById('start-btn'),
-        soundBtn: document.getElementById('sound-btn'),
-        rulesBtn: document.getElementById('rules-btn'),
-        rulesModal: document.getElementById('rules-modal'),
-        rulesCloseBtn: document.getElementById('rules-close-btn'),
-        endModal: document.getElementById('end-modal'),
-        endTitle: document.getElementById('end-title'),
-        endDesc: document.getElementById('end-desc'),
-        retryBtn: document.getElementById('retry-btn')
+        app: $('app'), svg: $('clash-svg'),
+        turnPill: $('turn-pill'), phasePill: $('phase-pill'),
+        bossHpBar: $('boss-hp-bar'), bossHpNum: $('boss-hp-num'), bossQuote: $('boss-quote'),
+        bossDice: $('boss-dice'), prepPill: $('prep-pill'), prepText: $('prep-text'),
+        clearBtn: $('clear-btn'), pCube: $('p-cube'), pCubeSub: $('p-cube-sub'),
+        bCube: $('b-cube'), bCubeSub: $('b-cube-sub'), readyPill: $('ready-pill'),
+        nextBtn: $('next-btn'), stageMsg: $('stage-msg'), logItems: $('log-items'),
+        burnBadge: $('burn-badge'), metaTxt: $('meta-txt'), playerHpBar: $('player-hp-bar'),
+        playerHpNum: $('player-hp-num'), startBtn: $('start-btn'), playerDice: $('player-dice'),
+        soundBtn: $('sound-btn'), rulesBtn: $('rules-btn'), rulesModal: $('rules-modal'),
+        rulesClose: $('rules-close'), endModal: $('end-modal'), endTitle: $('end-title'),
+        endDesc: $('end-desc'), retryBtn: $('retry-btn')
       };
 
-      const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      const rnd = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+      const bonus = () => (st.phase === 2 ? 2 : 0);
 
-      function rollPlayerCount() {
+      function rollPCount() {
         const r = Math.random() * 100;
         if (r < 80) return 5;
         if (r < 90) return 4;
@@ -783,316 +697,237 @@
         return 1;
       }
 
-      function pickPlayerDie() {
-        const total = PLAYER_POOL.reduce((s, d) => s + d.weight, 0);
-        let r = Math.random() * total;
-        for (const item of PLAYER_POOL) {
-          r -= item.weight;
-          if (r <= 0) return { ...item };
-        }
-        return { ...PLAYER_POOL[0] };
+      function pickPDie() {
+        const tot = P_POOL.reduce((s, d) => s + d.w, 0);
+        let r = Math.random() * tot;
+        for (const d of P_POOL) { r -= d.w; if (r <= 0) return { ...d }; }
+        return { ...P_POOL[0] };
       }
 
-      function addLog(text, cls = '') {
-        const div = document.createElement('div');
-        div.className = `log-entry ${cls}`.trim();
-        div.textContent = text;
-        el.logList.prepend(div);
-        while (el.logList.children.length > 40) el.logList.lastChild.remove();
+      function log(txt, cls = '') {
+        const d = document.createElement('div');
+        d.className = `log-line ${cls}`.trim();
+        d.textContent = txt;
+        el.logItems.prepend(d);
+        while (el.logItems.children.length > 35) el.logItems.lastChild.remove();
       }
 
-      function startTurn() {
-        if (state.ended) return;
-        if (state.timerId) {
-          clearTimeout(state.timerId);
-          state.timerId = null;
-        }
-        state.resolving = false;
-        state.manualWait = false;
-        state.links = {};
-        state.selectedPlayerId = null;
-        state.dragState = null;
-        el.manualNextBtn.classList.remove('show');
-        el.linkSvg.classList.remove('combat-hidden');
+      function initTurn() {
+        if (st.ended) return;
+        if (st.timer) { clearTimeout(st.timer); st.timer = null; }
+        st.fighting = false; st.waitManual = false;
+        st.links = {}; st.selP = null; st.drag = null;
+        el.nextBtn.classList.remove('show');
+        el.svg.classList.remove('hidden');
 
-        const pCount = rollPlayerCount();
-        state.playerDice = Array.from({ length: pCount }, (_, i) => ({
-          id: `p_${state.turn}_${i}`,
-          ...pickPlayerDie(),
-          used: false
-        }));
+        const pCnt = rollPCount();
+        st.pDice = Array.from({ length: pCnt }, (_, i) => ({ id: `p_${st.turn}_${i}`, ...pickPDie(), used: false }));
 
-        const bCount = state.bossPhase === 2 ? 4 : 3;
-        const isUltTurn = state.turn % 3 === 0;
-        state.bossDice = Array.from({ length: bCount }, (_, i) => {
-          if (isUltTurn && i === 0) {
-            return {
-              id: `b_${state.turn}_${i}`,
-              type: 'ult',
-              label: '🐉 무쌍불꽃',
-              min: 8,
-              max: 15,
-              burn: 3,
-              used: false
-            };
+        const bCnt = 5;
+        const isUlt = st.turn % 3 === 0;
+        st.bDice = Array.from({ length: bCnt }, (_, i) => {
+          if (isUlt && i === 2) {
+            return { id: `b_${st.turn}_${i}`, type: 'ult', label: '🐉 무쌍불꽃', min: 8, max: 15, burn: 3, used: false };
           }
-          const base = BOSS_POOL[randInt(0, BOSS_POOL.length - 1)];
-          return { id: `b_${state.turn}_${i}`, ...base, used: false };
+          const base = B_POOL[(i + st.turn) % B_POOL.length];
+          return { id: `b_${st.turn}_${i}`, ...base, used: false };
         });
 
-        el.stageTitle.textContent = `${state.turn}턴 — 합을 지정한 뒤 [전투 시작]을 누르세요`;
-        el.resultBanner.textContent = '';
-        el.playerCube.textContent = '?';
-        el.bossCube.textContent = '?';
-        el.playerDuelType.textContent = '-';
-        el.bossDuelType.textContent = '-';
+        el.prepPill.textContent = '합 지정 대기';
+        el.prepText.textContent = '9급 해결사 주사위를 진홍의 용장 주사위로 드래그…';
+        el.readyPill.textContent = '합 준비';
+        el.stageMsg.textContent = '';
+        el.pCube.textContent = '-'; el.bCube.textContent = '-';
+        el.pCubeSub.textContent = '합 지정'; el.bCubeSub.textContent = '합 지정';
 
+        log(`턴 ${st.turn} — 9급 해결사 주사위 ${pCnt}개, 진홍의 용장 주사위 ${bCnt}개`);
         render();
       }
 
-      function getBossBonus() {
-        return state.bossPhase === 2 ? 2 : 0;
-      }
-
       function render() {
-        el.turnBadge.textContent = `${state.turn}턴`;
-        el.phaseBadge.textContent = state.bossPhase === 2 ? '2페이즈: 용의 분노' : '1페이즈';
-        el.phaseBadge.classList.toggle('phase2', state.bossPhase === 2);
-        el.bossPhaseChip.style.display = state.bossPhase === 2 ? 'inline-block' : 'none';
+        const bns = bonus();
+        el.turnPill.textContent = `턴 ${st.turn}`;
+        el.phasePill.textContent = st.phase === 2 ? '2페이즈 (+2)' : '1페이즈';
+        el.bossHpBar.style.width = `${Math.max(0, (st.bHp / B_MAX) * 100)}%`;
+        el.bossHpNum.textContent = `${Math.max(0, st.bHp)} / ${B_MAX}`;
+        el.bossQuote.textContent = st.phase === 2
+          ? '“용의 분노가 타오른다! 한 걸음도 물러설 수 없다!”'
+          : '“검과 불을 가릴 준비가 되었는가. 걸음 멈추지 마라.”';
 
-        el.bossHpFill.style.width = `${Math.max(0, (state.bossHp / BOSS_MAX_HP) * 100)}%`;
-        el.bossHpText.textContent = `${Math.max(0, state.bossHp)} / ${BOSS_MAX_HP}`;
+        el.playerHpBar.style.width = `${Math.max(0, (st.pHp / P_MAX) * 100)}%`;
+        el.playerHpNum.textContent = `${Math.max(0, st.pHp)} / ${P_MAX}`;
+        el.burnBadge.textContent = `🔥 화상: ${st.burn}`;
 
-        el.playerHpFill.style.width = `${Math.max(0, (state.playerHp / PLAYER_MAX_HP) * 100)}%`;
-        el.playerHpText.textContent = `${Math.max(0, state.playerHp)} / ${PLAYER_MAX_HP}`;
-        el.playerBurnChip.style.display = state.playerBurn > 0 ? 'inline-block' : 'none';
-        el.playerBurnChip.textContent = `🔥 화상 ${state.playerBurn}`;
+        const pairCnt = Object.keys(st.links).length;
+        el.metaTxt.textContent = `주사위 ${st.pDice.length}개 · 합 ${pairCnt}개`;
+        el.clearBtn.disabled = st.fighting || st.ended;
+        el.startBtn.disabled = st.fighting || st.ended;
+        el.svg.classList.toggle('hidden', st.fighting);
 
-        el.clearBtn.disabled = state.resolving || state.ended;
-        el.startBtn.disabled = state.resolving || state.ended;
-        el.linkSvg.classList.toggle('combat-hidden', state.resolving);
+        const order = {};
+        let n = 1;
+        st.pDice.forEach(d => { if (st.links[d.id]) order[d.id] = n++; });
+        const bPair = {};
+        Object.entries(st.links).forEach(([pid, bid]) => { bPair[bid] = order[pid]; });
 
-        const pairOrder = {};
-        let idx = 1;
-        state.playerDice.forEach(pd => {
-          if (state.links[pd.id]) pairOrder[pd.id] = idx++;
-        });
-        const bossToPair = {};
-        Object.entries(state.links).forEach(([pid, bid]) => {
-          bossToPair[bid] = pairOrder[pid];
-        });
-
-        el.bossDiceRow.innerHTML = '';
-        const bonus = getBossBonus();
-        state.bossDice.forEach(bd => {
+        el.bossDice.innerHTML = '';
+        st.bDice.forEach(bd => {
           const card = document.createElement('div');
-          card.className = `die-card type-${bd.type}`;
-          if (!state.resolving && bossToPair[bd.id]) card.classList.add('paired');
-          if (!state.resolving && state.dragState && state.dragState.hoverBossId === bd.id) card.classList.add('drop-target');
+          card.className = 'die';
+          if (!st.fighting && bPair[bd.id]) card.classList.add('paired');
+          if (!st.fighting && st.drag && st.drag.hoverB === bd.id) card.classList.add('drop-hover');
           if (bd.used) card.classList.add('used');
-          card.dataset.bossId = bd.id;
+          card.dataset.bid = bd.id;
 
-          const minV = bd.min + bonus;
-          const maxV = bd.max + bonus;
+          const minV = bd.min + bns, maxV = bd.max + bns;
           card.innerHTML = `
-            ${(!state.resolving && bossToPair[bd.id]) ? `<span class="clash-badge">합 ${bossToPair[bd.id]}</span>` : ''}
-            <span class="die-type">${bd.label}</span>
-            <span class="die-range">${minV}~${maxV}</span>
-            ${bd.burn > 0 ? `<span class="die-tag">🔥 +${bd.burn}</span>` : ''}
+            ${(!st.fighting && bPair[bd.id]) ? `<span class="pair-tag">합 ${bPair[bd.id]}</span>` : ''}
+            <span class="die-top">${bd.label}</span>
+            <span class="die-val">${minV}~${maxV}</span>
+            <span class="die-sub">예측${bd.burn ? ` <span class="burn-txt">🔥+${bd.burn}</span>` : ''}</span>
           `;
-
           card.addEventListener('click', () => {
-            if (state.resolving || state.ended || bd.used) return;
-            if (state.selectedPlayerId) {
-              linkDice(state.selectedPlayerId, bd.id);
-              state.selectedPlayerId = null;
-              render();
-            }
+            if (st.fighting || st.ended || bd.used) return;
+            if (st.selP) { link(st.selP, bd.id); st.selP = null; render(); }
           });
-
-          el.bossDiceRow.appendChild(card);
+          el.bossDice.appendChild(card);
         });
 
-        el.playerDiceRow.innerHTML = '';
-        state.playerDice.forEach(pd => {
+        el.playerDice.innerHTML = '';
+        st.pDice.forEach(pd => {
           const card = document.createElement('div');
-          card.className = `die-card type-${pd.type}`;
-          if (!state.resolving && state.links[pd.id]) card.classList.add('paired');
-          if (!state.resolving && state.selectedPlayerId === pd.id) card.classList.add('selected');
+          card.className = 'die player-die';
+          if (!st.fighting && st.links[pd.id]) card.classList.add('paired');
+          if (!st.fighting && st.selP === pd.id) card.classList.add('selected');
           if (pd.used) card.classList.add('used');
-          card.dataset.playerId = pd.id;
+          card.dataset.pid = pd.id;
 
-          let tag = '';
-          if (pd.type === 'evade') tag = '<span class="die-tag" style="color:#1f4159;background:rgba(47,91,120,0.14);">승리 +3</span>';
-          if (pd.type === 'heal') tag = '<span class="die-tag" style="color:#1d4d31;background:rgba(47,110,73,0.14);">회복</span>';
+          let sub = '드래그';
+          if (pd.type === 'evade') sub = '회피(+3)';
+          else if (pd.type === 'heal') sub = '치유회복';
 
           card.innerHTML = `
-            ${(!state.resolving && pairOrder[pd.id]) ? `<span class="clash-badge">합 ${pairOrder[pd.id]}</span>` : ''}
-            <span class="die-type">${pd.label}</span>
-            <span class="die-range">${pd.min}~${pd.max}</span>
-            ${tag}
+            ${(!st.fighting && order[pd.id]) ? `<span class="pair-tag">합 ${order[pd.id]}</span>` : ''}
+            <span class="die-top">${pd.label}</span>
+            <span class="die-val">${pd.min}~${pd.max}</span>
+            <span class="die-sub">${sub}</span>
           `;
-
           card.addEventListener('pointerdown', e => {
-            if (state.resolving || state.ended || pd.used || e.button !== 0) return;
+            if (st.fighting || st.ended || pd.used || e.button !== 0) return;
             e.preventDefault();
-            state.dragState = {
-              pid: pd.id,
-              startX: e.clientX,
-              startY: e.clientY,
-              x: e.clientX,
-              y: e.clientY,
-              hoverBossId: findBossUnderPoint(e.clientX, e.clientY),
-              moved: false
-            };
-            drawLinks();
+            st.drag = { pid: pd.id, sx: e.clientX, sy: e.clientY, x: e.clientX, y: e.clientY, hoverB: hitBoss(e.clientX, e.clientY), moved: false };
+            drawLines();
           });
-
-          el.playerDiceRow.appendChild(card);
+          el.playerDice.appendChild(card);
         });
 
-        requestAnimationFrame(drawLinks);
+        requestAnimationFrame(drawLines);
       }
 
-      function findBossUnderPoint(clientX, clientY) {
-        const cards = el.bossDiceRow.querySelectorAll('[data-boss-id]');
-        for (const c of cards) {
+      function hitBoss(x, y) {
+        for (const c of el.bossDice.querySelectorAll('[data-bid]')) {
           if (c.classList.contains('used')) continue;
           const r = c.getBoundingClientRect();
-          if (clientX >= r.left - 4 && clientX <= r.right + 4 && clientY >= r.top - 4 && clientY <= r.bottom + 4) {
-            return c.dataset.bossId;
-          }
+          if (x >= r.left - 3 && x <= r.right + 3 && y >= r.top - 3 && y <= r.bottom + 3) return c.dataset.bid;
         }
         return null;
       }
 
       window.addEventListener('pointermove', e => {
-        if (!state.dragState || state.resolving) return;
-        const dx = e.clientX - state.dragState.startX;
-        const dy = e.clientY - state.dragState.startY;
-        if (Math.hypot(dx, dy) > 6) state.dragState.moved = true;
-        state.dragState.x = e.clientX;
-        state.dragState.y = e.clientY;
-        const nextHover = findBossUnderPoint(e.clientX, e.clientY);
-        if (nextHover !== state.dragState.hoverBossId) {
-          state.dragState.hoverBossId = nextHover;
-          el.bossDiceRow.querySelectorAll('[data-boss-id]').forEach(c => {
-            c.classList.toggle('drop-target', c.dataset.bossId === nextHover);
-          });
+        if (!st.drag || st.fighting) return;
+        if (Math.hypot(e.clientX - st.drag.sx, e.clientY - st.drag.sy) > 5) st.drag.moved = true;
+        st.drag.x = e.clientX; st.drag.y = e.clientY;
+        const h = hitBoss(e.clientX, e.clientY);
+        if (h !== st.drag.hoverB) {
+          st.drag.hoverB = h;
+          el.bossDice.querySelectorAll('[data-bid]').forEach(c => c.classList.toggle('drop-hover', c.dataset.bid === h));
         }
-        drawLinks();
+        drawLines();
       });
 
       window.addEventListener('pointerup', e => {
-        if (!state.dragState) return;
-        const ds = state.dragState;
-        state.dragState = null;
-        if (state.resolving || state.ended) {
-          drawLinks();
-          return;
-        }
-        const targetBossId = findBossUnderPoint(e.clientX, e.clientY);
-        if (ds.moved && targetBossId) {
-          linkDice(ds.pid, targetBossId);
-          state.selectedPlayerId = null;
-          render();
-        } else if (!ds.moved) {
-          state.selectedPlayerId = state.selectedPlayerId === ds.pid ? null : ds.pid;
-          render();
+        if (!st.drag) return;
+        const d = st.drag; st.drag = null;
+        if (st.fighting || st.ended) { drawLines(); return; }
+        const targetB = hitBoss(e.clientX, e.clientY);
+        if (d.moved && targetB) {
+          link(d.pid, targetB); st.selP = null; render();
+        } else if (!d.moved) {
+          st.selP = st.selP === d.pid ? null : d.pid; render();
         } else {
-          drawLinks();
+          drawLines();
         }
       });
 
-      function linkDice(pid, bid) {
-        Object.keys(state.links).forEach(k => {
-          if (state.links[k] === bid) delete state.links[k];
-        });
-        state.links[pid] = bid;
+      function link(pid, bid) {
+        Object.keys(st.links).forEach(k => { if (st.links[k] === bid) delete st.links[k]; });
+        st.links[pid] = bid;
       }
 
-      function drawLinks() {
-        el.linkSvg.querySelectorAll('.clash-line').forEach(n => n.remove());
-        if (state.resolving) return;
+      function drawLines() {
+        el.svg.querySelectorAll('.wire').forEach(n => n.remove());
+        if (st.fighting) return;
+        const ar = el.app.getBoundingClientRect();
 
-        const shellRect = el.shell.getBoundingClientRect();
-
-        Object.entries(state.links).forEach(([pid, bid]) => {
-          const pEl = el.playerDiceRow.querySelector(`[data-player-id="${pid}"]`);
-          const bEl = el.bossDiceRow.querySelector(`[data-boss-id="${bid}"]`);
+        Object.entries(st.links).forEach(([pid, bid]) => {
+          const pEl = el.playerDice.querySelector(`[data-pid="${pid}"]`);
+          const bEl = el.bossDice.querySelector(`[data-bid="${bid}"]`);
           if (!pEl || !bEl) return;
-          const pr = pEl.getBoundingClientRect();
-          const br = bEl.getBoundingClientRect();
-          const x1 = pr.left + pr.width / 2 - shellRect.left;
-          const y1 = pr.top - shellRect.top;
-          const x2 = br.left + br.width / 2 - shellRect.left;
-          const y2 = br.bottom - shellRect.top;
-
+          const pr = pEl.getBoundingClientRect(), br = bEl.getBoundingClientRect();
           const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-          line.setAttribute('class', 'clash-line');
-          line.setAttribute('x1', x1);
-          line.setAttribute('y1', y1);
-          line.setAttribute('x2', x2);
-          line.setAttribute('y2', y2);
-          line.setAttribute('stroke', '#9a7428');
-          line.setAttribute('stroke-width', '2.5');
-          line.setAttribute('stroke-dasharray', '6 4');
-          line.setAttribute('marker-end', 'url(#clash-arrow)');
-          el.linkSvg.appendChild(line);
+          line.setAttribute('class', 'wire');
+          line.setAttribute('x1', pr.left + pr.width / 2 - ar.left);
+          line.setAttribute('y1', pr.top - ar.top);
+          line.setAttribute('x2', br.left + br.width / 2 - ar.left);
+          line.setAttribute('y2', br.bottom - ar.top);
+          line.setAttribute('stroke', '#8f241d');
+          line.setAttribute('stroke-width', '2');
+          line.setAttribute('stroke-dasharray', '5 4');
+          line.setAttribute('marker-end', 'url(#arrow)');
+          el.svg.appendChild(line);
         });
 
-        if (state.dragState && state.dragState.moved) {
-          const pEl = el.playerDiceRow.querySelector(`[data-player-id="${state.dragState.pid}"]`);
+        if (st.drag && st.drag.moved) {
+          const pEl = el.playerDice.querySelector(`[data-pid="${st.drag.pid}"]`);
           if (pEl) {
             const pr = pEl.getBoundingClientRect();
-            const x1 = pr.left + pr.width / 2 - shellRect.left;
-            const y1 = pr.top - shellRect.top;
-            const x2 = state.dragState.x - shellRect.left;
-            const y2 = state.dragState.y - shellRect.top;
-
-            const dragLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-            dragLine.setAttribute('class', 'clash-line');
-            dragLine.setAttribute('x1', x1);
-            dragLine.setAttribute('y1', y1);
-            dragLine.setAttribute('x2', x2);
-            dragLine.setAttribute('y2', y2);
-            dragLine.setAttribute('stroke', '#b8322a');
-            dragLine.setAttribute('stroke-width', '2.5');
-            dragLine.setAttribute('marker-end', 'url(#clash-arrow)');
-            el.linkSvg.appendChild(dragLine);
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            line.setAttribute('class', 'wire');
+            line.setAttribute('x1', pr.left + pr.width / 2 - ar.left);
+            line.setAttribute('y1', pr.top - ar.top);
+            line.setAttribute('x2', st.drag.x - ar.left);
+            line.setAttribute('y2', st.drag.y - ar.top);
+            line.setAttribute('stroke', '#b53228');
+            line.setAttribute('stroke-width', '2.2');
+            line.setAttribute('marker-end', 'url(#arrow)');
+            el.svg.appendChild(line);
           }
         }
       }
 
-      function animateCube(cubeEl, val) {
-        cubeEl.classList.remove('rolling');
-        void cubeEl.offsetWidth;
-        cubeEl.textContent = val;
-        cubeEl.classList.add('rolling');
+      function spinCube(cube, val) {
+        cube.classList.remove('rolling');
+        void cube.offsetWidth;
+        cube.textContent = val;
+        cube.classList.add('rolling');
       }
 
-      function checkEndAndPhase() {
-        if (state.bossPhase === 1 && state.bossHp > 0 && state.bossHp <= BOSS_PHASE2_HP) {
-          state.bossPhase = 2;
-          addLog('진홍의 용장이 2페이즈 「용의 분노」에 돌입했습니다! (모든 주사위 +2)', 'phase');
+      function checkEndPhase() {
+        if (st.phase === 1 && st.bHp > 0 && st.bHp <= P2_HP) {
+          st.phase = 2;
+          log('진홍의 용장 2페이즈 돌입! 주사위 +2 보정', 'lose');
         }
-        if (state.bossHp <= 0) {
-          state.bossHp = 0;
-          state.ended = true;
-          state.resolving = false;
-          render();
+        if (st.bHp <= 0) {
+          st.bHp = 0; st.ended = true; st.fighting = false; render();
           el.endTitle.textContent = '접대 승리!';
-          el.endDesc.textContent = `${state.turn}턴 만에 진홍의 용장을 제압했습니다. (남은 체력 ${state.playerHp}/${PLAYER_MAX_HP})`;
+          el.endDesc.textContent = `${st.turn}턴 만에 진홍의 용장을 쓰러뜨렸습니다. (남은 체력 ${st.pHp}/${P_MAX})`;
           el.endModal.classList.add('open');
           return true;
         }
-        if (state.playerHp <= 0) {
-          state.playerHp = 0;
-          state.ended = true;
-          state.resolving = false;
-          render();
+        if (st.pHp <= 0) {
+          st.pHp = 0; st.ended = true; st.fighting = false; render();
           el.endTitle.textContent = '접대 패배';
-          el.endDesc.textContent = `${state.turn}턴에서 9급 해결사가 쓰러졌습니다. (용장 남은 체력 ${state.bossHp}/${BOSS_MAX_HP})`;
+          el.endDesc.textContent = `${st.turn}턴에서 9급 해결사가 쓰러졌습니다. (용장 체력 ${st.bHp}/${B_MAX})`;
           el.endModal.classList.add('open');
           return true;
         }
@@ -1100,248 +935,193 @@
       }
 
       function buildQueue() {
-        const q = [];
-        const matchedBoss = new Set();
-
-        state.playerDice.forEach(pd => {
-          const bid = state.links[pd.id];
+        const q = [], usedB = new Set();
+        st.pDice.forEach(pd => {
+          const bid = st.links[pd.id];
           if (bid) {
-            const bd = state.bossDice.find(d => d.id === bid);
-            if (bd) {
-              q.push({ kind: 'clash', pd, bd });
-              matchedBoss.add(bd.id);
-              return;
-            }
+            const bd = st.bDice.find(d => d.id === bid);
+            if (bd) { q.push({ kind: 'clash', pd, bd }); usedB.add(bd.id); return; }
           }
-          q.push({ kind: 'player_oneway', pd });
+          q.push({ kind: 'p_one', pd });
         });
-
-        state.bossDice.forEach(bd => {
-          if (!matchedBoss.has(bd.id)) q.push({ kind: 'boss_oneway', bd });
-        });
+        st.bDice.forEach(bd => { if (!usedB.has(bd.id)) q.push({ kind: 'b_one', bd }); });
         return q;
       }
 
-      function resolveStep(step) {
-        if (!step || state.ended) return;
-        const bonus = getBossBonus();
-
-        if (step.kind === 'clash') {
-          const { pd, bd } = step;
-          pd.used = true;
-          bd.used = true;
-          const pv = randInt(pd.min, pd.max);
-          const bv = randInt(bd.min + bonus, bd.max + bonus);
-
-          el.stageTitle.textContent = '합 진행!';
-          el.playerDuelType.textContent = pd.label;
-          el.bossDuelType.textContent = bd.label;
-          animateCube(el.playerCube, pv);
-          animateCube(el.bossCube, bv);
+      function stepAction(item) {
+        const bns = bonus();
+        if (item.kind === 'clash') {
+          const { pd, bd } = item;
+          pd.used = true; bd.used = true;
+          const pv = rnd(pd.min, pd.max), bv = rnd(bd.min + bns, bd.max + bns);
+          spinCube(el.pCube, pv); spinCube(el.bCube, bv);
+          el.pCubeSub.textContent = pd.label; el.bCubeSub.textContent = bd.label;
+          el.readyPill.textContent = '합 판정';
 
           if (pv > bv) {
             const diff = pv - bv;
             if (pd.type === 'evade') {
-              state.playerHp = Math.min(PLAYER_MAX_HP, state.playerHp + 3);
-              playEvadeSound();
-              playHealSound();
-              el.resultBanner.textContent = `회피 합 승리! (${pv} > ${bv}) · 체력 +3 회복`;
-              addLog(`9급 해결사 ${pd.label}(${pv}) vs ${bd.label}(${bv}) → 회피 승리 (+3 회복)`, 'win');
+              st.pHp = Math.min(P_MAX, st.pHp + 3);
+              sfxEvade(); sfxHeal();
+              el.stageMsg.textContent = `회피 승리 (${pv}>${bv}) · 체력 +3`;
+              log(`합 승리: ${pd.label}(${pv}) vs ${bd.label}(${bv}) → 회피 +3`, 'win');
             } else if (pd.type === 'heal') {
-              state.playerHp = Math.min(PLAYER_MAX_HP, state.playerHp + pv);
-              playHealSound();
-              el.resultBanner.textContent = `치유 합 승리! (${pv} > ${bv}) · 체력 +${pv} 회복`;
-              addLog(`9급 해결사 ${pd.label}(${pv}) vs ${bd.label}(${bv}) → 치유 승리 (+${pv} 회복)`, 'win');
+              st.pHp = Math.min(P_MAX, st.pHp + pv);
+              sfxHeal();
+              el.stageMsg.textContent = `치유 승리 (${pv}>${bv}) · 체력 +${pv}`;
+              log(`합 승리: ${pd.label}(${pv}) vs ${bd.label}(${bv}) → 치유 +${pv}`, 'win');
             } else if (pd.type === 'guard') {
-              playGuardSound();
-              el.resultBanner.textContent = `방어 합 승리! (${pv} > ${bv}) · 피해 완전 차단`;
-              addLog(`9급 해결사 ${pd.label}(${pv}) vs ${bd.label}(${bv}) → 방어 성공`, 'win');
+              sfxGuard();
+              el.stageMsg.textContent = `방어 승리 (${pv}>${bv}) · 피해 차단`;
+              log(`합 승리: ${pd.label}(${pv}) vs ${bd.label}(${bv}) → 방어`, 'win');
             } else {
-              state.bossHp = Math.max(0, state.bossHp - diff);
-              playHitSound();
-              el.resultBanner.textContent = `합 승리! (${pv} > ${bv}) · 용장 피해 ${diff}`;
-              addLog(`9급 해결사 ${pd.label}(${pv}) vs ${bd.label}(${bv}) → 승리 (피해 ${diff})`, 'win');
+              st.bHp = Math.max(0, st.bHp - diff);
+              sfxHit();
+              el.stageMsg.textContent = `합 승리 (${pv}>${bv}) · 용장 피해 ${diff}`;
+              log(`합 승리: ${pd.label}(${pv}) vs ${bd.label}(${bv}) → 피해 ${diff}`, 'win');
             }
           } else if (bv > pv) {
             const diff = bv - pv;
-            state.playerHp = Math.max(0, state.playerHp - diff);
-            if (bd.burn > 0) state.playerBurn += bd.burn;
-            playDamageSound();
-            el.resultBanner.textContent = `합 패배! (${pv} < ${bv}) · 피해 ${diff}${bd.burn ? ` · 🔥 +${bd.burn}` : ''}`;
-            addLog(`9급 해결사 ${pd.label}(${pv}) vs ${bd.label}(${bv}) → 패배 (피해 ${diff}${bd.burn ? `, 화상 +${bd.burn}` : ''})`, 'lose');
+            st.pHp = Math.max(0, st.pHp - diff);
+            if (bd.burn) st.burn += bd.burn;
+            sfxDmg();
+            el.stageMsg.textContent = `합 패배 (${pv}<${bv}) · 피해 ${diff}${bd.burn ? ` · 🔥+${bd.burn}` : ''}`;
+            log(`합 패배: ${pd.label}(${pv}) vs ${bd.label}(${bv}) → 피해 ${diff}${bd.burn ? ` 화상+${bd.burn}` : ''}`, 'lose');
           } else {
-            playGuardSound();
-            el.resultBanner.textContent = `합 무승부! (${pv} = ${bv})`;
-            addLog(`9급 해결사 ${pd.label}(${pv}) vs ${bd.label}(${bv}) → 무승부`);
+            sfxGuard();
+            el.stageMsg.textContent = `합 무승부 (${pv}=${bv})`;
+            log(`합 무승부: ${pd.label}(${pv}) vs ${bd.label}(${bv})`);
           }
-        } else if (step.kind === 'player_oneway') {
-          const { pd } = step;
-          pd.used = true;
-          const pv = randInt(pd.min, pd.max);
-          el.stageTitle.textContent = '9급 해결사 일방 행동';
-          el.playerDuelType.textContent = pd.label;
-          el.bossDuelType.textContent = '-';
-          animateCube(el.playerCube, pv);
-          el.bossCube.textContent = '-';
-
+        } else if (item.kind === 'p_one') {
+          const { pd } = item; pd.used = true;
+          const pv = rnd(pd.min, pd.max);
+          spinCube(el.pCube, pv); el.bCube.textContent = '-';
+          el.pCubeSub.textContent = pd.label; el.bCubeSub.textContent = '일방';
+          el.readyPill.textContent = '일방';
           if (pd.type === 'heal') {
-            state.playerHp = Math.min(PLAYER_MAX_HP, state.playerHp + pv);
-            playHealSound();
-            el.resultBanner.textContent = `일방 치유! 체력 +${pv} 회복`;
-            addLog(`9급 해결사 일방 ${pd.label}(${pv}) → 체력 +${pv}`, 'win');
+            st.pHp = Math.min(P_MAX, st.pHp + pv); sfxHeal();
+            el.stageMsg.textContent = `일방 치유 +${pv}`;
+            log(`일방 치유: ${pd.label}(${pv}) → +${pv}`, 'win');
           } else if (pd.type === 'evade') {
-            state.playerHp = Math.min(PLAYER_MAX_HP, state.playerHp + 3);
-            playEvadeSound();
-            playHealSound();
-            el.resultBanner.textContent = `일방 회피! 체력 +3 회복`;
-            addLog(`9급 해결사 일방 ${pd.label}(${pv}) → 체력 +3`, 'win');
+            st.pHp = Math.min(P_MAX, st.pHp + 3); sfxEvade(); sfxHeal();
+            el.stageMsg.textContent = `일방 회피 +3`;
+            log(`일방 회피: ${pd.label}(${pv}) → +3`, 'win');
           } else if (pd.type === 'guard') {
-            playGuardSound();
-            el.resultBanner.textContent = `일방 방어 (${pv})`;
-            addLog(`9급 해결사 일방 ${pd.label}(${pv})`);
+            sfxGuard();
+            el.stageMsg.textContent = `일방 방어 (${pv})`;
+            log(`일방 방어: ${pd.label}(${pv})`);
           } else {
-            state.bossHp = Math.max(0, state.bossHp - pv);
-            playHitSound();
-            el.resultBanner.textContent = `일방 공격! 용장 피해 ${pv}`;
-            addLog(`9급 해결사 일방 ${pd.label}(${pv}) → 용장 피해 ${pv}`, 'win');
+            st.bHp = Math.max(0, st.bHp - pv); sfxHit();
+            el.stageMsg.textContent = `일방 공격 · 용장 피해 ${pv}`;
+            log(`일방 공격: ${pd.label}(${pv}) → 피해 ${pv}`, 'win');
           }
-        } else if (step.kind === 'boss_oneway') {
-          const { bd } = step;
-          bd.used = true;
-          const bv = randInt(bd.min + bonus, bd.max + bonus);
-          el.stageTitle.textContent = '진홍의 용장 일방 공격';
-          el.playerDuelType.textContent = '-';
-          el.bossDuelType.textContent = bd.label;
-          el.playerCube.textContent = '-';
-          animateCube(el.bossCube, bv);
-
+        } else {
+          const { bd } = item; bd.used = true;
+          const bv = rnd(bd.min + bns, bd.max + bns);
+          el.pCube.textContent = '-'; spinCube(el.bCube, bv);
+          el.pCubeSub.textContent = '일방'; el.bCubeSub.textContent = bd.label;
+          el.readyPill.textContent = '일방';
           if (bd.type === 'guard') {
-            playGuardSound();
-            el.resultBanner.textContent = `용장 일방 방어 (${bv})`;
-            addLog(`진홍의 용장 일방 ${bd.label}(${bv})`);
+            sfxGuard();
+            el.stageMsg.textContent = `용장 일방 방어 (${bv})`;
+            log(`용장 방어: ${bd.label}(${bv})`);
           } else {
-            state.playerHp = Math.max(0, state.playerHp - bv);
-            if (bd.burn > 0) state.playerBurn += bd.burn;
-            playDamageSound();
-            el.resultBanner.textContent = `일방 피격! 피해 ${bv}${bd.burn ? ` · 🔥 +${bd.burn}` : ''}`;
-            addLog(`진홍의 용장 일방 ${bd.label}(${bv}) → 피해 ${bv}${bd.burn ? `, 화상 +${bd.burn}` : ''}`, 'lose');
+            st.pHp = Math.max(0, st.pHp - bv);
+            if (bd.burn) st.burn += bd.burn;
+            sfxDmg();
+            el.stageMsg.textContent = `일방 피격 · 피해 ${bv}${bd.burn ? ` · 🔥+${bd.burn}` : ''}`;
+            log(`일방 피격: ${bd.label}(${bv}) → 피해 ${bv}${bd.burn ? ` 화상+${bd.burn}` : ''}`, 'lose');
           }
         }
       }
 
-      function nextStep() {
+      function next() {
         try {
-          if (state.ended) return;
-          if (state.queue.length === 0) {
-            if (state.playerBurn > 0) {
-              const dmg = state.playerBurn;
-              state.playerHp = Math.max(0, state.playerHp - dmg);
-              state.playerBurn = Math.max(0, Math.floor(state.playerBurn / 2));
-              playDamageSound();
-              addLog(`화상 피해 ${dmg} 입음! (남은 화상 ${state.playerBurn})`, 'burn');
+          if (st.ended) return;
+          if (!st.queue.length) {
+            if (st.burn > 0) {
+              const dmg = st.burn;
+              st.pHp = Math.max(0, st.pHp - dmg);
+              st.burn = Math.max(0, Math.floor(st.burn / 2));
+              sfxDmg();
+              log(`화상 피해 ${dmg} (남은 화상 ${st.burn})`, 'burn');
             }
-            if (checkEndAndPhase()) return;
-            state.turn += 1;
-            startTurn();
+            if (checkEndPhase()) return;
+            st.turn += 1;
+            initTurn();
             return;
           }
-
-          const step = state.queue.shift();
-          resolveStep(step);
+          stepAction(st.queue.shift());
           render();
-          if (checkEndAndPhase()) return;
+          if (checkEndPhase()) return;
 
-          if (state.speed === 'manual') {
-            state.manualWait = true;
-            el.manualNextBtn.classList.add('show');
+          if (st.speed === 'manual') {
+            st.waitManual = true;
+            el.nextBtn.classList.add('show');
           } else {
-            el.manualNextBtn.classList.remove('show');
-            state.timerId = setTimeout(() => {
-              state.timerId = null;
-              nextStep();
-            }, SPEED_MS[state.speed] || 700);
+            el.nextBtn.classList.remove('show');
+            st.timer = setTimeout(() => { st.timer = null; next(); }, SPEEDS[st.speed] || 650);
           }
         } catch (err) {
           console.error(err);
-          state.resolving = false;
+          st.fighting = false;
           render();
         }
       }
 
-      function startCombat() {
-        if (state.resolving || state.ended) return;
-        getAudioCtx();
-        state.resolving = true;
-        state.selectedPlayerId = null;
-        state.dragState = null;
-        el.linkSvg.classList.add('combat-hidden');
-        state.queue = buildQueue();
+      el.startBtn.addEventListener('click', () => {
+        if (st.fighting || st.ended) return;
+        ensureAudio();
+        st.fighting = true; st.selP = null; st.drag = null;
+        el.prepPill.textContent = '전투 진행';
+        el.svg.classList.add('hidden');
+        st.queue = buildQueue();
         render();
-        nextStep();
-      }
-
-      function restartGame() {
-        if (state.timerId) {
-          clearTimeout(state.timerId);
-          state.timerId = null;
-        }
-        state.turn = 1;
-        state.playerHp = PLAYER_MAX_HP;
-        state.bossHp = BOSS_MAX_HP;
-        state.playerBurn = 0;
-        state.bossPhase = 1;
-        state.ended = false;
-        state.resolving = false;
-        el.logList.innerHTML = '';
-        el.endModal.classList.remove('open');
-        addLog('진홍의 용장 접대를 시작합니다.');
-        startTurn();
-      }
+        next();
+      });
 
       el.clearBtn.addEventListener('click', () => {
-        if (state.resolving || state.ended) return;
-        state.links = {};
-        state.selectedPlayerId = null;
-        render();
+        if (st.fighting || st.ended) return;
+        st.links = {}; st.selP = null; render();
       });
 
-      el.startBtn.addEventListener('click', startCombat);
-
-      el.manualNextBtn.addEventListener('click', () => {
-        if (!state.manualWait || state.ended) return;
-        state.manualWait = false;
-        el.manualNextBtn.classList.remove('show');
-        nextStep();
+      el.nextBtn.addEventListener('click', () => {
+        if (!st.waitManual || st.ended) return;
+        st.waitManual = false; el.nextBtn.classList.remove('show'); next();
       });
 
-      document.querySelectorAll('.speed-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.speed = btn.dataset.speed;
-          document.querySelectorAll('.speed-btn').forEach(b => b.classList.toggle('active', b === btn));
-          if (state.resolving && state.speed !== 'manual' && state.manualWait) {
-            state.manualWait = false;
-            el.manualNextBtn.classList.remove('show');
-            nextStep();
+      document.querySelectorAll('.speed-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          st.speed = b.dataset.speed;
+          document.querySelectorAll('.speed-btn').forEach(x => x.classList.toggle('active', x === b));
+          if (st.fighting && st.speed !== 'manual' && st.waitManual) {
+            st.waitManual = false; el.nextBtn.classList.remove('show'); next();
           }
         });
       });
 
       el.soundBtn.addEventListener('click', () => {
-        soundEnabled = !soundEnabled;
-        el.soundBtn.textContent = soundEnabled ? '🔊 효과음' : '🔇 음소거';
+        soundOn = !soundOn;
+        el.soundBtn.textContent = soundOn ? '🔊' : '🔇';
       });
 
       el.rulesBtn.addEventListener('click', () => el.rulesModal.classList.add('open'));
-      el.rulesCloseBtn.addEventListener('click', () => el.rulesModal.classList.remove('open'));
-      el.rulesModal.addEventListener('click', e => {
-        if (e.target === el.rulesModal) el.rulesModal.classList.remove('open');
+      el.rulesClose.addEventListener('click', () => el.rulesModal.classList.remove('open'));
+      el.rulesModal.addEventListener('click', e => { if (e.target === el.rulesModal) el.rulesModal.classList.remove('open'); });
+
+      el.retryBtn.addEventListener('click', () => {
+        if (st.timer) clearTimeout(st.timer);
+        st.turn = 1; st.pHp = P_MAX; st.bHp = B_MAX; st.burn = 0; st.phase = 1;
+        st.ended = false; st.fighting = false;
+        el.logItems.innerHTML = '';
+        el.endModal.classList.remove('open');
+        log('용장 접대 개시! 9급 해결사의 주사위를 진홍의 용장 주사위에 올려 합을 지정하십시오.');
+        initTurn();
       });
 
-      el.retryBtn.addEventListener('click', restartGame);
-      window.addEventListener('resize', drawLinks);
-
-      addLog('진홍의 용장 접대를 시작합니다.');
-      startTurn();
+      window.addEventListener('resize', drawLines);
+      log('용장 접대 개시! 9급 해결사의 주사위를 진홍의 용장 주사위에 올려 합을 지정하십시오.');
+      initTurn();
     })();
   </script>
 </body>
