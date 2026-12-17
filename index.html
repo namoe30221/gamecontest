@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -16,11 +17,7 @@
       --crimson-bright: #b8322a;
       --gold: #9a7428;
       --gold-bright: #c59638;
-      --heal: #2f6e49;
-      --evade: #2f5b78;
-      --guard: #6b5b3e;
       --border: #8a7254;
-      --shadow: rgba(20, 12, 6, 0.45);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,9 +38,9 @@
       height: 100dvh;
       margin: 0 auto;
       display: grid;
-      grid-template-rows: auto minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1.1fr);
-      gap: 8px;
-      padding: 8px 12px 10px;
+      grid-template-rows: auto minmax(112px, 1fr) minmax(136px, 1.05fr) minmax(118px, 1fr);
+      gap: 6px;
+      padding: 6px 10px 8px;
       background:
         radial-gradient(circle at 20% 10%, rgba(255,244,218,0.16), transparent 55%),
         linear-gradient(180deg, #dfd0b4 0%, #d4be98 52%, #cbb187 100%);
@@ -57,31 +54,30 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 6px 10px;
-      background: rgba(43, 32, 22, 0.9);
+      gap: 6px;
+      padding: 5px 10px;
+      background: rgba(43, 32, 22, 0.92);
       color: #f3e6cf;
       border: 1px solid #8a7254;
       border-radius: 8px;
-      min-height: 44px;
-      flex-wrap: wrap;
+      min-height: 38px;
     }
     .header-left, .header-right {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
     .title {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: bold;
       letter-spacing: 0.08em;
       color: #f0cf88;
-      margin-right: 4px;
+      margin-right: 2px;
     }
     .badge {
-      font-size: 12px;
-      padding: 2px 8px;
+      font-size: 11px;
+      padding: 2px 7px;
       border-radius: 999px;
       background: rgba(255,255,255,0.12);
       border: 1px solid rgba(240,207,136,0.4);
@@ -98,20 +94,16 @@
       background: #efe3cb;
       color: var(--ink);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: bold;
-      padding: 4px 9px;
+      padding: 3px 8px;
       border-radius: 6px;
       transition: transform 0.08s ease, background 0.15s ease;
+      white-space: nowrap;
     }
     .btn:hover:not(:disabled) { background: #fff4df; }
     .btn:active:not(:disabled) { transform: scale(0.96); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn.active {
-      background: var(--gold-bright);
-      color: #1f150c;
-      border-color: #f5d896;
-    }
     .btn.primary {
       background: var(--crimson);
       color: #fff2e8;
@@ -121,11 +113,11 @@
     .speed-group {
       display: flex;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
     }
     .speed-btn {
       font-size: 11px;
-      padding: 3px 6px;
+      padding: 2px 6px;
       background: rgba(255,255,255,0.12);
       color: #f3e6cf;
       border: 1px solid rgba(240,207,136,0.35);
@@ -139,34 +131,36 @@
     /* 패널 공통 */
     .panel {
       position: relative;
-      background: rgba(243, 233, 214, 0.78);
+      background: rgba(243, 233, 214, 0.8);
       border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
+      border-radius: 9px;
+      padding: 6px 10px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      overflow: hidden;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 2px 6px rgba(32,20,10,0.16);
+      min-height: 0;
+      overflow: visible;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 2px 5px rgba(32,20,10,0.15);
     }
     .panel.boss {
-      background: linear-gradient(180deg, rgba(132, 37, 30, 0.14), rgba(243, 233, 214, 0.8));
+      background: linear-gradient(180deg, rgba(132, 37, 30, 0.13), rgba(243, 233, 214, 0.82));
       border-color: #7d362f;
     }
     .panel-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      min-height: 24px;
     }
     .unit-info {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .unit-name {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: bold;
       letter-spacing: 0.04em;
     }
@@ -177,8 +171,8 @@
       gap: 6px;
     }
     .hp-bar {
-      width: 180px;
-      height: 12px;
+      width: 150px;
+      height: 11px;
       background: #3b2d21;
       border: 1px solid #6b543c;
       border-radius: 999px;
@@ -187,20 +181,20 @@
     .hp-fill {
       height: 100%;
       background: linear-gradient(90deg, #a82d24, #d64e41);
-      transition: width 0.35s ease;
+      transition: width 0.3s ease;
     }
     .player .hp-fill {
       background: linear-gradient(90deg, #3c7a52, #5ca372);
     }
     .hp-text {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: bold;
-      min-width: 72px;
+      min-width: 68px;
     }
     .status-chip {
       font-size: 11px;
       font-weight: bold;
-      padding: 2px 7px;
+      padding: 1px 7px;
       border-radius: 999px;
       border: 1px solid;
       white-space: nowrap;
@@ -221,25 +215,29 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       flex: 1;
-      padding: 6px 4px;
-      flex-wrap: wrap;
+      min-height: 0;
+      padding: 4px 2px 2px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
     }
     .die-card {
       position: relative;
-      width: 108px;
-      min-height: 76px;
-      padding: 6px 8px;
-      border-radius: 10px;
+      flex: 0 1 112px;
+      min-width: 84px;
+      height: 100%;
+      max-height: 76px;
+      padding: 4px 6px;
+      border-radius: 9px;
       background: var(--bg-card);
       border: 2px solid var(--border);
-      box-shadow: 0 3px 0 #6e5940, 0 5px 10px rgba(0,0,0,0.18);
+      box-shadow: 0 2px 0 #6e5940, 0 4px 8px rgba(0,0,0,0.16);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 1px;
       cursor: pointer;
       transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
     }
@@ -247,12 +245,12 @@
     .die-card.selected {
       border-color: var(--gold-bright);
       box-shadow: 0 0 0 3px rgba(197, 150, 56, 0.45), 0 4px 10px rgba(0,0,0,0.22);
-      transform: translateY(-3px);
+      transform: translateY(-2px);
     }
     .die-card.drop-target {
       border-color: var(--crimson-bright);
       box-shadow: 0 0 0 3px rgba(184, 50, 42, 0.42);
-      transform: scale(1.04);
+      transform: scale(1.03);
     }
     .die-card.paired {
       background: #fff4dd;
@@ -267,7 +265,7 @@
       background: linear-gradient(180deg, #5d1814, #3a0d0b);
       color: #ffe3d6;
       border-color: #e87a4e;
-      box-shadow: 0 3px 0 #2b0908, 0 0 12px rgba(232,122,78,0.45);
+      box-shadow: 0 2px 0 #2b0908, 0 0 10px rgba(232,122,78,0.4);
     }
     .die-card.type-heal {
       background: #e3f2e8;
@@ -284,22 +282,25 @@
       border-color: #6b5b3e;
     }
     .die-type {
-      font-size: 13px;
-      font-weight: bold;
-    }
-    .die-range {
       font-size: 12px;
       font-weight: bold;
+      white-space: nowrap;
+    }
+    .die-range {
+      font-size: 11px;
+      font-weight: bold;
       color: var(--ink-soft);
+      white-space: nowrap;
     }
     .die-card.type-ult .die-range { color: #ffc3a8; }
     .die-tag {
       font-size: 10px;
       font-weight: bold;
-      padding: 1px 5px;
+      padding: 0 4px;
       border-radius: 4px;
       background: rgba(143,35,30,0.12);
       color: var(--crimson);
+      white-space: nowrap;
     }
     .die-card.type-ult .die-tag {
       background: rgba(255,140,80,0.25);
@@ -307,149 +308,156 @@
     }
     .clash-badge {
       position: absolute;
-      top: -9px;
-      right: -6px;
+      top: -7px;
+      right: -4px;
       background: var(--crimson);
       color: #fff6ed;
       font-size: 10px;
       font-weight: bold;
-      padding: 2px 6px;
+      padding: 1px 5px;
       border-radius: 999px;
       border: 1px solid #f6d5a2;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      z-index: 2;
     }
 
     /* 중앙 아레나 */
     .arena {
       position: relative;
       display: grid;
-      grid-template-columns: 1fr 290px;
-      gap: 10px;
+      grid-template-columns: 1fr 270px;
+      gap: 8px;
       min-height: 0;
     }
     .stage {
-      background: rgba(43, 32, 22, 0.88);
+      background: rgba(43, 32, 22, 0.9);
       color: #f3e6cf;
       border: 1.5px solid #7d6446;
-      border-radius: 10px;
-      padding: 10px 14px;
+      border-radius: 9px;
+      padding: 6px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      position: relative;
+      gap: 4px;
+      min-height: 0;
       overflow: hidden;
     }
     .stage-title {
-      font-size: 13px;
+      font-size: 12px;
       color: #e6c684;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
     }
     .dice-arena {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 28px;
+      gap: 24px;
       width: 100%;
     }
     .duel-side {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-      min-width: 112px;
+      gap: 2px;
+      min-width: 100px;
     }
     .duel-label {
-      font-size: 12px;
+      font-size: 11px;
       color: #dfd0b4;
+      white-space: nowrap;
     }
     .cube-scene {
-      width: 66px;
-      height: 66px;
-      perspective: 260px;
+      width: 54px;
+      height: 54px;
+      perspective: 240px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .cube {
-      width: 58px;
-      height: 58px;
-      border-radius: 12px;
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 20px;
       font-weight: bold;
       background: linear-gradient(145deg, #fbf3e2, #d4bc94);
       color: #241910;
       border: 2px solid #9c7c48;
-      box-shadow: 0 5px 0 #6e5636, 0 8px 16px rgba(0,0,0,0.45);
+      box-shadow: 0 4px 0 #6e5636, 0 6px 12px rgba(0,0,0,0.45);
       transform-style: preserve-3d;
     }
     .cube.boss-cube {
       background: linear-gradient(145deg, #9c2b24, #5d1712);
       color: #ffefe2;
       border-color: #d9805b;
-      box-shadow: 0 5px 0 #380d0a, 0 8px 16px rgba(0,0,0,0.5);
+      box-shadow: 0 4px 0 #380d0a, 0 6px 12px rgba(0,0,0,0.5);
     }
     .cube.rolling {
-      animation: tumble 0.52s cubic-bezier(0.25, 0.7, 0.35, 1) forwards;
+      animation: tumble 0.48s cubic-bezier(0.25, 0.7, 0.35, 1) forwards;
     }
     @keyframes tumble {
       0% { transform: rotateX(0deg) rotateY(0deg) scale(0.9); }
-      35% { transform: rotateX(220deg) rotateY(160deg) scale(1.12); }
-      70% { transform: rotateX(480deg) rotateY(320deg) scale(1.04); }
+      35% { transform: rotateX(220deg) rotateY(160deg) scale(1.1); }
+      70% { transform: rotateX(480deg) rotateY(320deg) scale(1.03); }
       100% { transform: rotateX(720deg) rotateY(360deg) scale(1); }
     }
     .duel-vs {
-      font-size: 18px;
+      font-size: 15px;
       font-weight: bold;
       color: #e6c684;
     }
     .result-banner {
-      min-height: 22px;
-      font-size: 13px;
+      min-height: 18px;
+      font-size: 12px;
       font-weight: bold;
       color: #ffe2a8;
       text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
     .manual-next {
       display: none;
-      margin-top: 2px;
+      padding: 2px 8px;
+      font-size: 11px;
     }
     .manual-next.show { display: inline-block; }
 
     /* 전투 로그 */
     .log-box {
-      background: rgba(243, 233, 214, 0.85);
+      background: rgba(243, 233, 214, 0.86);
       border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
+      border-radius: 9px;
+      padding: 6px 8px;
       display: flex;
       flex-direction: column;
       min-height: 0;
+      overflow: hidden;
     }
     .log-title {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: bold;
       color: var(--ink-soft);
       border-bottom: 1px solid rgba(138,114,84,0.45);
-      padding-bottom: 4px;
-      margin-bottom: 6px;
+      padding-bottom: 3px;
+      margin-bottom: 4px;
     }
     .log-list {
       flex: 1;
       overflow-y: auto;
-      font-size: 12px;
-      line-height: 1.45;
+      font-size: 11px;
+      line-height: 1.35;
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      padding-right: 2px;
+      gap: 3px;
     }
     .log-entry {
-      padding: 3px 6px;
+      padding: 2px 5px;
       border-radius: 4px;
       background: rgba(255,255,255,0.45);
       border-left: 3px solid var(--border);
@@ -459,15 +467,12 @@
     .log-entry.burn { border-left-color: #c95628; color: #7e2510; }
     .log-entry.phase { border-left-color: #9a7428; background: #f8e4c1; font-weight: bold; }
 
-    /* 하단 컨트롤 */
     .player-controls {
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-wrap: wrap;
     }
 
-    /* 연결선 SVG */
     #link-svg {
       position: absolute;
       inset: 0;
@@ -491,25 +496,25 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       width: 100%;
-      max-width: 480px;
+      max-width: 460px;
       background: var(--bg-paper);
       border: 2px solid var(--gold);
       border-radius: 12px;
-      padding: 18px 20px;
+      padding: 16px 18px;
       box-shadow: 0 12px 32px rgba(0,0,0,0.6);
       color: var(--ink);
     }
     .modal h2 {
-      font-size: 18px;
+      font-size: 17px;
       color: var(--crimson);
       margin-bottom: 10px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 6px;
+      padding-bottom: 5px;
     }
     .modal ol {
       padding-left: 18px;
       font-size: 13px;
-      line-height: 1.6;
+      line-height: 1.55;
       margin-bottom: 14px;
     }
     .modal-actions {
@@ -517,13 +522,18 @@
       justify-content: flex-end;
       gap: 8px;
     }
+
+    @media (max-width: 760px) {
+      .arena { grid-template-columns: 1fr 200px; }
+      .hp-bar { width: 105px; }
+      .hint-badge { display: none; }
+    }
   </style>
 </head>
 <body>
   <div class="game-shell" id="game-shell">
     <svg id="link-svg"></svg>
 
-    <!-- 상단 헤더 -->
     <header class="top-bar">
       <div class="header-left">
         <span class="title">용장 접대</span>
@@ -542,7 +552,6 @@
       </div>
     </header>
 
-    <!-- 상단 보스 패널 -->
     <section class="panel boss" id="boss-panel">
       <div class="panel-head">
         <div class="unit-info">
@@ -553,14 +562,13 @@
           </div>
           <span class="status-chip status-phase" id="boss-phase-chip" style="display:none;">용의 분노 +2</span>
         </div>
-        <span class="badge" style="color:var(--crimson);background:rgba(143,35,30,0.1);border-color:rgba(143,35,30,0.35);">
-          대상 주사위에 드래그하거나 클릭하여 합 지정
+        <span class="badge hint-badge" style="color:var(--crimson);background:rgba(143,35,30,0.1);border-color:rgba(143,35,30,0.35);">
+          드래그 또는 클릭으로 합 지정
         </span>
       </div>
       <div class="dice-row" id="boss-dice-row"></div>
     </section>
 
-    <!-- 중앙 3D 주사위 아레나 & 전투 기록 -->
     <section class="arena">
       <div class="stage">
         <div class="stage-title" id="stage-title">합을 지정한 뒤 [전투 시작]을 누르세요</div>
@@ -586,7 +594,6 @@
       </aside>
     </section>
 
-    <!-- 하단 플레이어 패널 -->
     <section class="panel player" id="player-panel">
       <div class="panel-head">
         <div class="unit-info">
@@ -606,7 +613,6 @@
     </section>
   </div>
 
-  <!-- 규칙 모달 (3번 항목 제거됨) -->
   <div class="modal-backdrop" id="rules-modal">
     <div class="modal">
       <h2>접대 규칙</h2>
@@ -620,7 +626,6 @@
     </div>
   </div>
 
-  <!-- 승패 모달 -->
   <div class="modal-backdrop" id="end-modal">
     <div class="modal">
       <h2 id="end-title">접대 결과</h2>
@@ -633,7 +638,6 @@
 
   <script>
     (() => {
-      // ===== 사운드 엔진 (Web Audio API) =====
       let audioCtx = null;
       let soundEnabled = true;
       function getAudioCtx() {
@@ -687,7 +691,6 @@
         playTone(783.99, 'sine', 0.2, 0.09, null, 0.12);
       }
 
-      // ===== 게임 상수 & 상태 =====
       const PLAYER_MAX_HP = 120;
       const BOSS_MAX_HP = 280;
       const BOSS_PHASE2_HP = 140;
@@ -717,7 +720,7 @@
         bossPhase: 1,
         playerDice: [],
         bossDice: [],
-        links: {}, // playerDieId -> bossDieId
+        links: {},
         selectedPlayerId: null,
         draggingPlayerId: null,
         resolving: false,
@@ -859,7 +862,6 @@
         el.clearBtn.disabled = state.resolving || state.ended;
         el.startBtn.disabled = state.resolving || state.ended;
 
-        // 합 번호 매핑
         const pairOrder = {};
         let idx = 1;
         state.playerDice.forEach(pd => {
@@ -870,7 +872,6 @@
           bossToPair[bid] = pairOrder[pid];
         });
 
-        // 보스 주사위
         el.bossDiceRow.innerHTML = '';
         const bonus = getBossBonus();
         state.bossDice.forEach(bd => {
@@ -917,7 +918,6 @@
           el.bossDiceRow.appendChild(card);
         });
 
-        // 플레이어 주사위
         el.playerDiceRow.innerHTML = '';
         state.playerDice.forEach(pd => {
           const card = document.createElement('div');
@@ -929,8 +929,8 @@
           card.draggable = !state.resolving && !state.ended && !pd.used;
 
           let tag = '';
-          if (pd.type === 'evade') tag = '<span class="die-tag" style="color:#1f4159;background:rgba(47,91,120,0.14);">승리 +3 회복</span>';
-          if (pd.type === 'heal') tag = '<span class="die-tag" style="color:#1d4d31;background:rgba(47,110,73,0.14);">승리/일방 회복</span>';
+          if (pd.type === 'evade') tag = '<span class="die-tag" style="color:#1f4159;background:rgba(47,91,120,0.14);">승리 +3</span>';
+          if (pd.type === 'heal') tag = '<span class="die-tag" style="color:#1d4d31;background:rgba(47,110,73,0.14);">회복</span>';
 
           card.innerHTML = `
             ${pairOrder[pd.id] ? `<span class="clash-badge">합 ${pairOrder[pd.id]}</span>` : ''}
@@ -1093,7 +1093,6 @@
             }
           } else if (bv > pv) {
             const diff = bv - pv;
-            // 회피 합 패배 시에도 정상적으로 피해를 입음
             state.playerHp = Math.max(0, state.playerHp - diff);
             if (bd.burn > 0) state.playerBurn += bd.burn;
             playDamageSound();
@@ -1226,7 +1225,6 @@
         startTurn();
       }
 
-      // ===== 이벤트 바인딩 =====
       el.clearBtn.addEventListener('click', () => {
         if (state.resolving || state.ended) return;
         state.links = {};
@@ -1269,7 +1267,6 @@
       el.retryBtn.addEventListener('click', restartGame);
       window.addEventListener('resize', drawLinks);
 
-      // 첫 시작
       addLog('진홍의 용장 접대를 시작합니다.');
       startTurn();
     })();
