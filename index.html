@@ -41,7 +41,7 @@
       border-left: 1.5px solid #59432d;
       border-right: 1.5px solid #59432d;
       display: grid;
-      grid-template-rows: auto minmax(0, 1.05fr) auto minmax(0, 1.15fr) minmax(0, 0.72fr) minmax(0, 1.05fr);
+      grid-template-rows: auto auto auto minmax(0, 1.15fr) minmax(0, 0.75fr) auto;
       gap: 4px;
       overflow: hidden;
     }
@@ -52,7 +52,6 @@
       border-radius: 8px;
       box-shadow: inset 0 1px 0 rgba(255,250,238,0.6), 0 2px 4px rgba(0,0,0,0.35);
       min-height: 0;
-      overflow: hidden;
     }
 
     /* 1. 상단 컨트롤 박스 */
@@ -61,7 +60,6 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      overflow: visible;
     }
     .top-row-1 {
       display: flex;
@@ -131,9 +129,7 @@
       padding: 5px 8px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 3px;
-      overflow: visible;
     }
     .unit-header {
       display: flex;
@@ -142,7 +138,6 @@
       gap: 6px;
       font-size: 12px;
       font-weight: 800;
-      flex-shrink: 0;
     }
     .unit-left {
       display: flex;
@@ -176,28 +171,25 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      flex-shrink: 0;
     }
     .dice-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 5px;
-      flex: 1;
-      min-height: 0;
-      align-items: stretch;
+      width: 100%;
     }
     .die {
       position: relative;
       background: var(--card-inner);
       border: 1.5px solid #8c7050;
       border-radius: 7px;
-      padding: 3px 2px;
+      padding: 4px 2px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-around;
-      height: 100%;
-      min-height: 46px;
+      justify-content: center;
+      gap: 1px;
+      min-height: 54px;
       cursor: pointer;
       touch-action: none;
       box-shadow: 0 2px 0 #8d7354;
@@ -235,7 +227,7 @@
       font-size: 14px;
       font-weight: 900;
       color: var(--ink);
-      line-height: 1.05;
+      line-height: 1.1;
     }
     .die-sub {
       font-size: 9px;
@@ -295,6 +287,7 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
+      overflow: hidden;
     }
     .stage-row {
       width: 100%;
@@ -315,8 +308,8 @@
       color: var(--ink);
     }
     .cube-slot {
-      width: 60px;
-      height: 60px;
+      width: 58px;
+      height: 58px;
       border-radius: 9px;
       background: var(--slot-bg);
       border: 1.5px solid #9d8260;
@@ -395,6 +388,7 @@
       padding: 4px 8px;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
     }
     .log-hdr {
       font-size: 10.5px;
@@ -428,9 +422,7 @@
       padding: 5px 8px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 3px;
-      overflow: visible;
     }
     .player-meta {
       font-size: 9.5px;
